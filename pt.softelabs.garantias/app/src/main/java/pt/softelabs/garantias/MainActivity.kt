@@ -1,6 +1,7 @@
 package pt.softelabs.garantias
 
 import android.Manifest
+import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -68,14 +69,14 @@ class MainActivity : AppCompatActivity() {
     
     private fun loadGarantias() {
         runBlocking {
-            val list = repository.getAll().collectList().getOrThrow()
+            val list = repository.getAll().collect { flow -> flow.collectList() }.getOrThrow()
             adapterGarantias.submitList(list)
         }
     }
     
     private fun loadAlertas() {
         runBlocking {
-            val alertas = repository.getAlertas().collectList().getOrThrow()
+            val alertas = repository.getAlertas().collect { flow -> flow.collectList() }.getOrThrow()
             adapterAlertas.submitList(alertas)
         }
     }
@@ -129,7 +130,7 @@ class MainActivity : AppCompatActivity() {
                     dataExpiracao = dataFim.toString(),
                     mensagem = "Alerta: Garantia expira em $diasRestantes dias"
                 )
-                pt.softelabs.garantias.GarantiaDatabase.getDatabase(this).alertaDao().insert(alerta)
+                pt.softelabs.garantias.GarantiaDatabase.getDatabase(this).alertaDao().insert(pt.softelabs.garantias.AlertaEntity(alerta.id, alerta.garantiaId, alerta.dataExpiracao, alerta.mensagem))
             }
         }
     }

@@ -37,7 +37,7 @@ interface GarantiaDao {
 data class AlertaEntity(
     @PrimaryKey val id: Int,
     val garantiaId: Int,
-    val dataExpiracao: String,
+    @ColumnInfo(name = "data_expiracao") val dataExpiracao: String,
     val mensagem: String
 )
 

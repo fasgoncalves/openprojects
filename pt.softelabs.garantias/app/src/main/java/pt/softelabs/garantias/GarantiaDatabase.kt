@@ -4,6 +4,10 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.work.WorkManager
+import androidx.work.Worker
+import androidx.work.Data
+import androidx.work.Result
 
 @Database(entities = [GarantiaEntity::class, AlertaEntity::class], version = 1, exportSchema = true)
 abstract class GarantiaDatabase : RoomDatabase() {
@@ -28,15 +32,15 @@ abstract class GarantiaDatabase : RoomDatabase() {
     }
 }
 
-class AlertaWorker : android.app.Worker("pt.softelabs.garantias", this) {
-    override fun doWork(): Result {
-        val data = androidx.work.Data.Builder().putInt("data_expiracao", System.currentTimeMillis()).build()
+class AlertaWorker : Worker("pt.softelabs.garantias", this) {
+    override fun doWork(): Result<Nothing> {
+        val data = Data.Builder().putInt("data_expiracao", System.currentTimeMillis()).build()
         val date = java.util.Date(data.getLong("data_expiracao"))
         val hoje = java.util.Date()
         if (date.after(hoje)) {
-            return Result.success()
+            return Result.success(Nothing)
         }
-        val manager = getSystemService(android.content.Context.NOTIFICATION_SERVICE)
+        val manager = getSystemService(Context.NOTIFICATION_SERVICE)
         val notification = androidx.app.NotificationCompat.Builder(this, "garantias_channel")
             .setContentTitle("Garantia Expirada")
             .setContentText("A sua garantia expirou.")
@@ -44,6 +48,6 @@ class AlertaWorker : android.app.Worker("pt.softelabs.garantias", this) {
             .setPriority(androidx.app.NotificationCompat.PRIORITY_HIGH)
             .build()
         manager.notify(1, notification)
-        return Result.success()
+        return Result.success(Nothing)
     }
 }
