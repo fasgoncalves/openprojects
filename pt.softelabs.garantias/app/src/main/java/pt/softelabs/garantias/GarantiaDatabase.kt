@@ -5,7 +5,7 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
-@Database(entities = [GarantiaEntity::class, AlertaEntity::class], version = 1, exportSchema = false)
+@Database(entities = [GarantiaEntity::class, AlertaEntity::class], version = 1, exportSchema = true)
 abstract class GarantiaDatabase : RoomDatabase() {
     abstract fun garantiaDao(): GarantiaDao
     abstract fun alertaDao(): AlertaDao
@@ -37,13 +37,11 @@ class AlertaWorker : android.app.Worker("pt.softelabs.garantias", this) {
             return Result.success()
         }
         val manager = getSystemService(android.content.Context.NOTIFICATION_SERVICE)
-        val intent = android.content.Intent(this, MainActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-        val pendingIntent = androidx.work.PendingIntent.getActivity(this, 0, intent, androidx.work.PendingIntent.FLAG_IMMUTABLE)
         val notification = androidx.app.NotificationCompat.Builder(this, "garantias_channel")
             .setContentTitle("Garantia Expirada")
             .setContentText("A sua garantia expirou.")
             .setSmallIcon(R.drawable.ic_voltaire)
-            .setContentIntent(pendingIntent)
+            .setPriority(androidx.app.NotificationCompat.PRIORITY_HIGH)
             .build()
         manager.notify(1, notification)
         return Result.success()

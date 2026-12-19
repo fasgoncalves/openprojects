@@ -13,6 +13,7 @@ data class GarantiaEntity(
     val valor: Double
 )
 
+@Entity(tableName = "garantias")
 @Dao
 interface GarantiaDao {
     @Query("SELECT * FROM garantias ORDER BY id DESC")
@@ -31,6 +32,14 @@ interface GarantiaDao {
     suspend fun getById(id: Int): GarantiaEntity?
 }
 
+@Entity(tableName = "alertas")
+data class AlertaEntity(
+    @PrimaryKey val id: Int,
+    val garantiaId: Int,
+    val dataExpiracao: String,
+    val mensagem: String
+)
+
 @Dao
 interface AlertaDao {
     @Query("SELECT * FROM alertas ORDER BY data_expiracao ASC")
@@ -45,10 +54,3 @@ interface AlertaDao {
     @Delete
     suspend fun delete(entity: AlertaEntity)
 }
-
-data class AlertaEntity(
-    @PrimaryKey val id: Int,
-    val garantiaId: Int,
-    val dataExpiracao: String,
-    val mensagem: String
-)
