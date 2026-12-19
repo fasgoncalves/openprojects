@@ -3,6 +3,7 @@ package pt.softelabs.garantias
 import androidx.room.*
 import kotlinx.coroutines.flow.Flow
 
+@Entity(tableName = "garantias")
 data class GarantiaEntity(
     @PrimaryKey val id: Int,
     val cliente: String,
@@ -32,7 +33,7 @@ interface GarantiaDao {
     suspend fun getById(id: Int): GarantiaEntity?
 }
 
-@Entity(tableName = "alertas")
+@Entity(tableName = "alerta")
 data class AlertaEntity(
     @PrimaryKey val id: Int,
     val garantiaId: Int,
@@ -42,7 +43,7 @@ data class AlertaEntity(
 
 @Dao
 interface AlertaDao {
-    @Query("SELECT * FROM alertas ORDER BY data_expiracao ASC")
+    @Query("SELECT * FROM alerta ORDER BY data_expiracao ASC")
     fun getAll(): Flow<List<AlertaEntity>>
     
     @Insert
