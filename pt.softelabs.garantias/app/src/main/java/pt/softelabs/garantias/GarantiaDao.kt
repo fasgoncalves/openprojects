@@ -51,4 +51,4 @@ data class AlertaEntity(
     val garantiaId: Int,
     val dataExpiracao: String,
     val mensagem: String
-) {
+)

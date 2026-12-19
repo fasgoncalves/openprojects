@@ -73,4 +73,4 @@ data class Alerta(
     val garantiaId: Int,
     val dataExpiracao: String,
     val mensagem: String
-) {
+)

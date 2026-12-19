@@ -8,4 +8,4 @@ data class Garantia(
     val dataInicio: String,
     val dataFim: String,
     val valor: Double
-) {
+)

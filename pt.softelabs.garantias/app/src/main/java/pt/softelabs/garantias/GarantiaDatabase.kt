@@ -49,5 +49,3 @@ class AlertaWorker : android.app.Worker("pt.softelabs.garantias", this) {
         return Result.success()
     }
 }
-
-import java.util.Locale

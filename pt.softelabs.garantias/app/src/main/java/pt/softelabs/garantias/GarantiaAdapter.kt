@@ -79,5 +79,3 @@ class AlertaAdapter(
         holder.bind(getItem(position))
     }
 }
-
-import java.util.Locale
