@@ -2,6 +2,7 @@
 # Monitora: cria o ambiente, instala as dependências e arranca.
 #   bash executar.sh            arranca a app (python -m monit)
 #   bash executar.sh testes     corre os testes (pytest)
+#   bash executar.sh verificar  compileall + pytest -q + pip check (guarda em verificacao.txt)
 #   bash executar.sh reinstalar apaga o .venv e instala tudo de novo
 # Não precisa de pip install -e nem de build: só do requirements.txt.
 set -u
@@ -16,7 +17,7 @@ command -v "$PY" >/dev/null 2>&1 || erro "não encontrei o $PY. No Ubuntu/Debian
 
 ACAO="${1:-app}"
 if [ "$ACAO" = "reinstalar" ]; then rm -rf .venv; shift; ACAO="${1:-app}"; fi
-case "$ACAO" in app|testes) [ $# -gt 0 ] && shift ;; *) ACAO=app ;; esac
+case "$ACAO" in app|testes|verificar) [ $# -gt 0 ] && shift ;; *) ACAO=app ;; esac
 
 # Um .venv estragado (por exemplo criado sem o python3-venv) é apagado e criado de novo.
 if [ -d .venv ] && ! .venv/bin/python -m pip --version >/dev/null 2>&1; then
@@ -50,5 +51,30 @@ if [ "$ACAO" = "testes" ]; then
     instalar requirements-dev.txt .requisitos-dev
     exec "$VPY" -m pytest "$@"
 fi
+if [ "$ACAO" = "verificar" ]; then
+    instalar requirements-dev.txt .requisitos-dev
+    verificar() {
+        falhou=0
+        PASTAS="monit"; [ -d tests ] && PASTAS="$PASTAS tests"
+        echo "» python -m compileall -q $PASTAS"
+        "$VPY" -m compileall -q $PASTAS || falhou=1
+        echo "» python -m pytest -q"
+        "$VPY" -m pytest -q; r=$?
+        [ $r -eq 0 ] || [ $r -eq 5 ] || falhou=1
+        echo "» python -m pip check"
+        "$VPY" -m pip check || falhou=1
+        return $falhou
+    }
+    verificar 2>&1 | tee verificacao.txt
+    r=${PIPESTATUS[0]}
+    echo
+    if [ $r -eq 0 ]; then
+        echo "✓ Verificação sem erros (resultado em verificacao.txt)."
+    else
+        echo "✗ A verificação falhou. Cola o conteúdo de verificacao.txt no PyForja (⋮ → Colar erros) para ele corrigir."
+    fi
+    exit $r
+fi
+"$VPY" -m compileall -q monit >/dev/null || { "$VPY" -m compileall -q monit; erro "há erros de sintaxe no código (acima). Para o relatório completo: bash executar.sh verificar"; }
 echo "» A arrancar Monitora…"
 exec "$VPY" -m monit "$@"

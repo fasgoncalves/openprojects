@@ -1,33 +1,24 @@
-"""Ponto de entrada da aplicação Monitora."""
+"""Ponto de entrada da aplicação Monit."""
 
 import logging
-import os
-import sys
-from pathlib import Path
-
-# Garante que o diretório src/ está no path para importar monit corretamente
-_src = Path(__file__).resolve().parent.parent
-if str(_src) not in sys.path:
-    sys.path.insert(0, str(_src))
 
 from nicegui import ui
 
-from monit.config import carregar_config
+from monit.configuracao import HOST, PORT
 
 
 def main() -> None:
     """Inicia o servidor web."""
-    cfg = carregar_config()
-    logging.basicConfig(level=cfg.log_level)
+    logging.basicConfig(level=logging.INFO)
     logger = logging.getLogger(__name__)
-    logger.info("A iniciar Monitora na porta %d", cfg.port)
+    logger.info("A iniciar Monit em %s:%d", HOST, PORT)
 
-    # Importa o módulo de interface para registar as páginas.
     import monit.ui  # noqa: F401
 
     ui.run(
-        title="Monitora",
-        port=cfg.port,
+        title="Monit",
+        host=HOST,
+        port=PORT,
         reload=False,
         show=False,
     )
