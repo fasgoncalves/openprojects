@@ -1,6 +1,6 @@
 # Certificado do código · Monitora 1.0.9
 
-Gerado pelo VoltaireAI 1.10.0 em 2026-12-21 13:32 UTC.
+Gerado pelo VoltaireAI 1.10.0 em 2026-12-21 13:35 UTC.
 
 | | |
 |---|---|
@@ -78,7 +78,7 @@ Bibliotecas detetadas no código: `core-ktx`, `appcompat`, `material`, `recycler
 ## Compilação e lint no servidor
 
 ```
-Verificação de Monitora 1.0.9 · 2026-12-21 13:32 UTC
+Verificação de Monitora 1.0.9 · 2026-12-21 13:34 UTC
 
 [OK] Integridade: ficheiros iguais aos do certificado
 [OK] Compilação: assembleDebug
