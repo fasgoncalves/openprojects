@@ -196,13 +196,13 @@ class MainActivity : AppCompatActivity() {
                         }
                         else -> emptyList()
                     }
-                    if (dias.isNotEmpty()) horarios.add(Horario(nome = nome, hora = hora, dias = dias))
+                    if (dias.isNotEmpty()) horarios.add(Horario(hora = hora, dias = dias))
                 }
                 if (horarios.isEmpty()) {
                     Toast.makeText(this, R.string.pelo_menos_horario, Toast.LENGTH_SHORT).show()
                     return@setPositiveButton
                 }
-                val novo = (med ?: Medicamento(nome)).copy(
+                val novo = (med ?: Medicamento(nome = nome)).copy(
                     nome = nome,
                     dose = etDose.text.toString().trim(),
                     notas = etNotas.text.toString().trim(),
