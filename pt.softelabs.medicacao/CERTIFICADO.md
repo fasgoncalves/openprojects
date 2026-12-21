@@ -1,6 +1,6 @@
 # Certificado do código · Medicacao 1.0.6
 
-Gerado pelo VoltaireAI 1.14.0 em 2026-12-21 22:44 UTC.
+Gerado pelo VoltaireAI 1.14.0 em 2026-12-21 22:45 UTC.
 
 | | |
 |---|---|
@@ -77,7 +77,17 @@ Bibliotecas detetadas no código: `core-ktx`, `appcompat`, `material`, `recycler
 
 ## Compilação e lint no servidor
 
-Ainda não verificado. No servidor de build, corre `bash verificar.sh`: confirma a integridade, compila (`assembleDebug`), corre o lint e os testes unitários e escreve o resultado em `verificacao.txt`. Na VoltaireAI, ⋮ → Compilar no servidor faz isto sozinho.
+```
+Verificação de Medicacao 1.0.6 · 2026-12-21 22:44 UTC
+
+[OK] Integridade: ficheiros iguais aos do certificado
+[OK] Compilação: assembleDebug
+[OK] Lint: 0 errors, 66 warnings
+[INFO] Testes unitários: o projeto não tem testes
+[INFO] APK debug SHA-256: 04c8c254b95218ffe93b5e2d746a857150a0b2cebbe42edffa3279a95c3905ca
+
+RESULTADO: APROVADO
+```
 
 ## Integridade
 
