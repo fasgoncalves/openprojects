@@ -36,7 +36,7 @@ data class Toma(
     val estado: Int = 0
 )
 
-object Converters {
+class Converters {
     @TypeConverter
     fun horariosToString(value: List<Horario>): String =
         value.joinToString(";") { "${it.hora}|${it.dias.joinToString(",")}" }

@@ -27,8 +27,8 @@ class HojeFragment : Fragment() {
         val txtVazio = view.findViewById<android.widget.TextView>(R.id.txt_vazio)
 
         val adapter = HojeAdapter(
-            onTomei = { t -> vm.marcarToma(t, EstadoToma.TOMADA) },
-            onAdiar = { t -> vm.adiarToma(t) }
+            onTomei = { t -> viewLifecycleOwner.lifecycleScope.launch { vm.marcarToma(t, EstadoToma.TOMADA) } },
+            onAdiar = { t -> viewLifecycleOwner.lifecycleScope.launch { vm.adiarToma(t) } }
         )
         rv.layoutManager = LinearLayoutManager(requireContext())
         rv.adapter = adapter
@@ -59,7 +59,7 @@ class MedsFragment : Fragment() {
 
         val adapter = MedAdapter(
             onEdit = { m -> (activity as? MainActivity)?.showMedDialog(m) },
-            onArchive = { m -> vm.setAtivo(m.id, !m.ativo) }
+            onArchive = { m -> viewLifecycleOwner.lifecycleScope.launch { vm.setAtivo(m.id, !m.ativo) } }
         )
         rv.layoutManager = LinearLayoutManager(requireContext())
         rv.adapter = adapter
@@ -80,7 +80,7 @@ class MedsFragment : Fragment() {
         ) {
             override fun onMove(rv: RecyclerView, vh: RecyclerView.ViewHolder, target: RecyclerView.ViewHolder) = false
             override fun onSwiped(vh: RecyclerView.ViewHolder, direction: Int) {
-                val item = adapter.getItem(vh.bindingAdapterPosition)
+                val item = adapter.currentList[vh.bindingAdapterPosition]
                 (activity as? MainActivity)?.confirmDeleteMed(item)
             }
         })

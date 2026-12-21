@@ -1,25 +1,26 @@
-# Certificado do código · Medicacao 1.0.1
+# Certificado do código · Medicacao 1.0.2
 
-Gerado pelo VoltaireAI 1.13.3 em 2026-12-21 21:53 UTC.
+Gerado pelo VoltaireAI 1.14.0 em 2026-12-21 22:42 UTC.
 
 | | |
 |---|---|
 | Pacote | `pt.softelabs.medicacao` |
 | Linguagem | Kotlin |
 | Design | Material You |
-| Modelo | qwen3.8:27b-q4_K_M |
-| Ficheiros do modelo | 20 (74 219 caracteres) |
+| Modelo | glm-5.3 |
+| Ficheiros do modelo | 20 (74 372 caracteres) |
 | Internet | sim |
 
 ## Pedidos e versões
 
 - **v1** · 2026-12-21 21:53 UTC: App de medicação offline-first em Views + Material 3 (sem Compose). Inclui: ecrã Hoje com progresso e ações Tomei/Adiar, lista de medicamentos (ativos/arquivados) com swipe-to-delete, formulário com horários (hora + dias), histórico com filtros, definições (notificações, tema, exportar CSV). Notific
+- **v2** · 2026-12-21 22:42 UTC: Corrigi os erros de compilação em Fragments.kt: as chamadas às funções suspend (marcarToma, adiarToma, setAtivo) passam a correr dentro de lifecycleScope.launch, e o acesso ao item arrastado no MedsFragment usa adapter.currentList[position] em vez do método protegido getItem. Nenhum comportamento fo
 
 ## Arquitetura
 
 **Atividades**
 
-- `java/pt/softelabs/medicacao/MainActivity.kt` · 268 linhas · MainActivity
+- `java/pt/softelabs/medicacao/MainActivity.kt` · 269 linhas · MainActivity
 
 **Fragmentos**
 
@@ -68,7 +69,7 @@ Bibliotecas detetadas no código: `core-ktx`, `appcompat`, `material`, `recycler
 - ✓ Delimitadores equilibrados em todos os ficheiros (nenhum ficheiro cortado).
 - ✓ Todos os tipos usados estão declarados no projeto ou importados.
 - ✓ Regras do Room: entidades com @Entity e @PrimaryKey, tabelas e colunas das queries existentes.
-- Correções automáticas aplicadas na exportação (estilos, atributos de tema, recursos duplicados, Room…): `item_hoje.xml`, `item_medicamento.xml`, `dialog_medicamento.xml`, `item_horario.xml`, `Fragments.kt`, `MainActivity.kt`.
+- Correções automáticas aplicadas na exportação (estilos, atributos de tema, recursos duplicados, Room…): `item_hoje.xml`, `item_medicamento.xml`, `dialog_medicamento.xml`, `item_horario.xml`, `Models.kt`, `Fragments.kt`, `MainActivity.kt`.
 
 ## Compilação e lint no servidor
 
@@ -78,15 +79,15 @@ Ainda não verificado. No servidor de build, corre `bash verificar.sh`: confirma
 
 Somas SHA-256 de todos os ficheiros em `.voltaire/sha256.txt` (confirma com `sha256sum -c .voltaire/sha256.txt`).
 
-Impressão digital do projeto: `b585235d2c9864c3c5284525bad6421ff8c8fea3494d09c4852dbeb2f22f396f`
+Impressão digital do projeto: `027f7651d42e1dd7364c54ccf539ca0163791c5e62a5c50e09b07fe2597b3ba0`
 
 | Ficheiro do modelo | SHA-256 |
 |---|---|
 | `java/pt/softelabs/medicacao/Adapters.kt` | `4a4418cbc7b8b9c6…` |
 | `java/pt/softelabs/medicacao/Database.kt` | `cc56aa9710cab1ea…` |
-| `java/pt/softelabs/medicacao/Fragments.kt` | `420a64a6c87dd95b…` |
-| `java/pt/softelabs/medicacao/MainActivity.kt` | `db040ade3d5568f8…` |
-| `java/pt/softelabs/medicacao/Models.kt` | `8bd88b113f417384…` |
+| `java/pt/softelabs/medicacao/Fragments.kt` | `a7b55aaa32809375…` |
+| `java/pt/softelabs/medicacao/MainActivity.kt` | `f22715a95edbaea5…` |
+| `java/pt/softelabs/medicacao/Models.kt` | `c752f552c37aeb96…` |
 | `java/pt/softelabs/medicacao/Notifications.kt` | `e2ad9f65da3367a9…` |
 | `java/pt/softelabs/medicacao/ViewModel.kt` | `cc61a3b6d141be2b…` |
 | `res/layout/activity_main.xml` | `49af4f0f908dc52f…` |

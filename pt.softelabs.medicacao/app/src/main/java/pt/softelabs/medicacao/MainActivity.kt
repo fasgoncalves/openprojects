@@ -20,6 +20,7 @@ import com.google.android.material.tabs.TabLayoutMediator
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import java.util.Calendar
+import androidx.core.view.forEach
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 
@@ -206,7 +207,7 @@ class MainActivity : AppCompatActivity() {
                     cor = selectedCor,
                     horarios = horarios
                 )
-                androidx.lifecycle.lifecycleScope.launch {
+                lifecycleScope.launch {
                     if (med == null) vm.addMedicamento(novo) else vm.updateMedicamento(novo)
                     vm.gerarTomasParaHoje()
                 }
