@@ -1,6 +1,6 @@
 # Certificado do código · Gastod 1.0.3
 
-Gerado pelo VoltaireAI 1.13.0 em 2026-12-21 16:04 UTC.
+Gerado pelo VoltaireAI 1.13.2 em 2026-12-21 16:20 UTC.
 
 | | |
 |---|---|
@@ -8,7 +8,7 @@ Gerado pelo VoltaireAI 1.13.0 em 2026-12-21 16:04 UTC.
 | Linguagem | Kotlin |
 | Design | Material You |
 | Modelo | qwen3.8:27b-q4_K_M |
-| Ficheiros do modelo | 16 (28 682 caracteres) |
+| Ficheiros do modelo | 16 (27 908 caracteres) |
 | Internet | sim |
 
 ## Pedidos e versões
@@ -46,7 +46,7 @@ Gerado pelo VoltaireAI 1.13.0 em 2026-12-21 16:04 UTC.
 **Ecrãs (layouts)**
 
 - `res/layout/activity_main.xml` · 63 linhas
-- `res/layout/dialog_despesa.xml` · 80 linhas
+- `res/layout/dialog_despesa.xml` · 60 linhas
 - `res/layout/fragment_lista.xml` · 19 linhas
 - `res/layout/fragment_resumo.xml` · 49 linhas
 - `res/layout/item_despesa.xml` · 42 linhas
@@ -68,13 +68,13 @@ Bibliotecas detetadas no código: `core-ktx`, `appcompat`, `material`, `recycler
 ## Compilação e lint no servidor
 
 ```
-Verificação de Gastod 1.0.3 · 2026-12-21 16:04 UTC
+Verificação de Gastod 1.0.3 · 2026-12-21 16:19 UTC
 
 [OK] Integridade: ficheiros iguais aos do certificado
 [OK] Compilação: assembleDebug
 [OK] Lint: 0 errors, 36 warnings
 [INFO] Testes unitários: o projeto não tem testes
-[INFO] APK debug SHA-256: f3ec989667dcbad8b43b6f89d8263f8650be6a2ea2ebe32dc2bf33131e4c6424
+[INFO] APK debug SHA-256: b6ab3bf9c8cb73248366a8462e7f1542ad627fd655224a4ef575b85899f43080
 
 RESULTADO: APROVADO
 ```
@@ -83,7 +83,7 @@ RESULTADO: APROVADO
 
 Somas SHA-256 de todos os ficheiros em `.voltaire/sha256.txt` (confirma com `sha256sum -c .voltaire/sha256.txt`).
 
-Impressão digital do projeto: `fe70f881024255b27844d402c34941fb1d2c09a69eb2de1e01b20183582cb85c`
+Impressão digital do projeto: `4faf6665bd074f3f3ccc976dd05a295d1ed06a0f633c33f586c17cf315262389`
 
 | Ficheiro do modelo | SHA-256 |
 |---|---|
@@ -97,7 +97,7 @@ Impressão digital do projeto: `fe70f881024255b27844d402c34941fb1d2c09a69eb2de1e
 | `java/pt/softelabs/gastos/ResumoAdapter.kt` | `db8aed857e485412…` |
 | `java/pt/softelabs/gastos/ResumoFragment.kt` | `1f1d811092dcda63…` |
 | `res/layout/activity_main.xml` | `8172ac41a2dbb726…` |
-| `res/layout/dialog_despesa.xml` | `0e16aee49c9380bd…` |
+| `res/layout/dialog_despesa.xml` | `1242c659580ca264…` |
 | `res/layout/fragment_lista.xml` | `3bdd2ff4d638741d…` |
 | `res/layout/fragment_resumo.xml` | `a0296f0f390a56df…` |
 | `res/layout/item_despesa.xml` | `c85f60c5b4f28d2a…` |
