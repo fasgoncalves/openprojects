@@ -1,4 +1,4 @@
-# Certificado do código · Medicacao 1.0.4
+# Certificado do código · Medicacao 1.0.5
 
 Gerado pelo VoltaireAI 1.14.0 em 2026-12-21 22:43 UTC.
 
@@ -8,7 +8,7 @@ Gerado pelo VoltaireAI 1.14.0 em 2026-12-21 22:43 UTC.
 | Linguagem | Kotlin |
 | Design | Material You |
 | Modelo | glm-5.3 |
-| Ficheiros do modelo | 20 (74 535 caracteres) |
+| Ficheiros do modelo | 20 (74 575 caracteres) |
 | Internet | sim |
 
 ## Pedidos e versões
@@ -17,6 +17,7 @@ Gerado pelo VoltaireAI 1.14.0 em 2026-12-21 22:43 UTC.
 - **v2** · 2026-12-21 22:42 UTC: Corrigi os erros de compilação em Fragments.kt: as chamadas às funções suspend (marcarToma, adiarToma, setAtivo) passam a correr dentro de lifecycleScope.launch, e o acesso ao item arrastado no MedsFragment usa adapter.currentList[position] em vez do método protegido getItem. Nenhum comportamento fo
 - **v3** · 2026-12-21 22:42 UTC: Correção automática da app (1): Fragments.kt: 'adapter' era local de outra função → passou a propriedade da classe
 - **v4** · 2026-12-21 22:43 UTC: Correção automática do build (2): Corrigi os erros de compilação com alterações mínimas: em Fragments.kt o sortedByDescending recebe agora um valor não nulo (evita a inferência falhada); em MainActivity.kt o filtro de tomas passa a usar nomeMedicamento (Toma não tem medId), as chamadas suspend (marc
+- **v5** · 2026-12-21 22:43 UTC: Correção automática do build (3): Corrigi os erros de compilação: no histórico, a ordenação misturava tipos não comparáveis ( resolvido convertendo a chave de ordenação para String ) e, no diálogo do medicamento, o construtor de Horario exigia os parâmetros nome e um Long, passando agora os argument
 
 ## Arquitetura
 
@@ -81,14 +82,14 @@ Ainda não verificado. No servidor de build, corre `bash verificar.sh`: confirma
 
 Somas SHA-256 de todos os ficheiros em `.voltaire/sha256.txt` (confirma com `sha256sum -c .voltaire/sha256.txt`).
 
-Impressão digital do projeto: `88384f881aef6b9fd117d424e62fa1fcc06a043fb272a83e908c78cca088df8c`
+Impressão digital do projeto: `9f9d485f6be1c09569c1cc58241a8b290be5f914a4675b61c52a1b9711f3f4b7`
 
 | Ficheiro do modelo | SHA-256 |
 |---|---|
 | `java/pt/softelabs/medicacao/Adapters.kt` | `4a4418cbc7b8b9c6…` |
 | `java/pt/softelabs/medicacao/Database.kt` | `cc56aa9710cab1ea…` |
-| `java/pt/softelabs/medicacao/Fragments.kt` | `ff96568ae4685918…` |
-| `java/pt/softelabs/medicacao/MainActivity.kt` | `b175f0f71e15e656…` |
+| `java/pt/softelabs/medicacao/Fragments.kt` | `8de2faa2737ccc8c…` |
+| `java/pt/softelabs/medicacao/MainActivity.kt` | `1b17ee7b447a784e…` |
 | `java/pt/softelabs/medicacao/Models.kt` | `c752f552c37aeb96…` |
 | `java/pt/softelabs/medicacao/Notifications.kt` | `e2ad9f65da3367a9…` |
 | `java/pt/softelabs/medicacao/ViewModel.kt` | `cc61a3b6d141be2b…` |

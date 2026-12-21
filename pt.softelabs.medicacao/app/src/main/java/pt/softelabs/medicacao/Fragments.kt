@@ -134,7 +134,7 @@ class HistFragment : Fragment() {
         }
 
         viewLifecycleOwner.lifecycleScope.launch { vm.tomasHist.collect { tomas ->
-            val filtradas = tomas.sortedByDescending { it.horaReal ?: it.horaPrevista ?: "" }
+            val filtradas = tomas.sortedByDescending { (it.horaReal ?: it.horaPrevista ?: "").toString() }
             adapter.submitList(filtradas)
             txtVazio.visibility = if (tomas.isEmpty()) View.VISIBLE else View.GONE
         } }
