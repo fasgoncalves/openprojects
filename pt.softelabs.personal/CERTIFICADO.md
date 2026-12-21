@@ -1,4 +1,4 @@
-# Certificado do código · Personal 1.0.1
+# Certificado do código · Personal 1.0.2
 
 Gerado pelo VoltaireAI 1.14.1 em 2026-12-21 23:08 UTC.
 
@@ -8,12 +8,13 @@ Gerado pelo VoltaireAI 1.14.1 em 2026-12-21 23:08 UTC.
 | Linguagem | Kotlin |
 | Design | Material You |
 | Modelo | glm-5.3 |
-| Ficheiros do modelo | 17 (39 025 caracteres) |
+| Ficheiros do modelo | 17 (39 332 caracteres) |
 | Internet | sim |
 
 ## Pedidos e versões
 
 - **v1** · 2026-12-21 23:08 UTC: Concluí a app: substituí o AskFragment.kt, que tinha ficado cortado com código de placeholder (getter recyclerView inválido e showScore incompleto), por uma versão completa e funcional com o adapter de resultados, pontuação opcional, modos híbrida/palavras-chave e abertura da nota a partir do result
+- **v2** · 2026-12-21 23:08 UTC: Correção automática do build (1): O erro de compilação do Room devia-se ao campo createdAt do tipo java.util.Date, que não tem conversor. Adicionei um TypeConverter para Date (Long) e registei-o em @TypeConverters na AppDatabase, mantendo todas as funcionalidades.
 
 ## Arquitetura
 
@@ -33,7 +34,7 @@ Gerado pelo VoltaireAI 1.14.1 em 2026-12-21 23:08 UTC.
 
 **Dados (Room)**
 
-- `java/pt/softelabs/personal/AppDatabase.kt` · 54 linhas · NoteDao, AppDatabase
+- `java/pt/softelabs/personal/AppDatabase.kt` · 66 linhas · NoteDao, Converters, AppDatabase
 - `java/pt/softelabs/personal/Model.kt` · 28 linhas · Note, Chunk, SearchResult
 
 **Lógica e utilitários**
@@ -72,11 +73,11 @@ Ainda não verificado. No servidor de build, corre `bash verificar.sh`: confirma
 
 Somas SHA-256 de todos os ficheiros em `.voltaire/sha256.txt` (confirma com `sha256sum -c .voltaire/sha256.txt`).
 
-Impressão digital do projeto: `4cede8137cb700ba7f178e269d33c5ddbe6e6470c16112c629ee9377b2663109`
+Impressão digital do projeto: `c9eb810497c8f53a63f9fd7a753834b04a6a51baaa03e3cb905cf0e7c767e565`
 
 | Ficheiro do modelo | SHA-256 |
 |---|---|
-| `java/pt/softelabs/personal/AppDatabase.kt` | `475fe8970bb7245b…` |
+| `java/pt/softelabs/personal/AppDatabase.kt` | `e05f0411bd4358bf…` |
 | `java/pt/softelabs/personal/AskFragment.kt` | `87c81e7c74a5b4c0…` |
 | `java/pt/softelabs/personal/MainActivity.kt` | `c5d42aca15dd893a…` |
 | `java/pt/softelabs/personal/Model.kt` | `48ce1eb5b6f90f55…` |

@@ -8,7 +8,10 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.TypeConverter
+import androidx.room.TypeConverters
 import kotlinx.coroutines.flow.Flow
+import java.util.Date
 
 @Dao
 interface NoteDao {
@@ -37,7 +40,16 @@ interface NoteDao {
     suspend fun delete(id: Long)
 }
 
+class Converters {
+    @TypeConverter
+    fun dateToLong(date: Date?): Long? = date?.time
+
+    @TypeConverter
+    fun longToDate(value: Long?): Date? = value?.let { Date(it) }
+}
+
 @Database(entities = [Note::class, Chunk::class], version = 1, exportSchema = false)
+@TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun noteDao(): NoteDao
 
