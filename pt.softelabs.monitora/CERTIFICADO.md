@@ -1,6 +1,6 @@
-# Certificado do código · Monitora 1.0.1
+# Certificado do código · Monitora 1.0.2
 
-Gerado pelo VoltaireAI 1.9.1 em 2026-12-21 01:14 UTC.
+Gerado pelo VoltaireAI 1.9.1 em 2026-12-21 02:28 UTC.
 
 | | |
 |---|---|
@@ -8,20 +8,58 @@ Gerado pelo VoltaireAI 1.9.1 em 2026-12-21 01:14 UTC.
 | Linguagem | Kotlin |
 | Design | Material 2 |
 | Modelo | qwen3.8:27b-q4_K_M |
-| Ficheiros do modelo | 1 (1 309 caracteres) |
+| Ficheiros do modelo | 23 (96 499 caracteres) |
 | Internet | sim |
 
 ## Pedidos e versões
 
 - **v1** · 2026-12-20 21:14 UTC: Não é possível implementar o pedido tal como especificado. O pedido exige Jetpack Compose, Material Design 3, uma biblioteca SSH (JSch/SSHJ), Android Keystore/AES-GCM, WorkManager e um pacote diferente (pt.softelabs.voltairepulse), mas o ambiente de execução fixo desta sessão impõe: Kotlin + View Sy
+- **v2** · 2026-12-21 02:28 UTC: Voltaire Pulse implementado com Views + Material Design 2 (substituição de Compose/M3), pacote pt.softelabs.monitora e JSch para SSH. Inclui: gestão de servidores (adicionar/editar/eliminar/duplicar/testar), credenciais cifradas com AES-GCM + Android Keystore, fingerprints SSH com confirmação e bloq
 
 ## Arquitetura
 
 **Atividades**
 
-- `java/pt/softelabs/monitora/MainActivity.kt` · 29 linhas · MainActivity
+- `java/pt/softelabs/monitora/MainActivity.kt` · 62 linhas · MainActivity
 
-Bibliotecas detetadas no código: `core-ktx`, `appcompat`.
+**Fragmentos**
+
+- `java/pt/softelabs/monitora/DashboardFragment.kt` · 165 linhas · DashboardFragment, ServerCardAdapter, VH
+- `java/pt/softelabs/monitora/DetailFragment.kt` · 148 linhas · DetailFragment, DiskAdapter, VH, SvcAdapter
+- `java/pt/softelabs/monitora/ServersFragment.kt` · 183 linhas · ServersFragment, ServerListAdapter, VH
+- `java/pt/softelabs/monitora/SettingsFragment.kt` · 70 linhas · SettingsFragment
+
+**ViewModels**
+
+- `java/pt/softelabs/monitora/MonitorViewModel.kt` · 273 linhas · MonitorViewModel
+
+**Lógica e utilitários**
+
+- `java/pt/softelabs/monitora/MetricsParser.kt` · 101 linhas · MetricsParser
+- `java/pt/softelabs/monitora/Models.kt` · 60 linhas · ServerConfig, Metrics, DiskInfo, SvcState, AlertLimits
+- `java/pt/softelabs/monitora/Security.kt` · 56 linhas · Security
+- `java/pt/softelabs/monitora/SshClient.kt` · 89 linhas · SshClient, Result
+- `java/pt/softelabs/monitora/Storage.kt` · 92 linhas · Storage
+
+**Ecrãs (layouts)**
+
+- `res/layout/activity_main.xml` · 27 linhas
+- `res/layout/dialog_server_edit.xml` · 145 linhas
+- `res/layout/fragment_dashboard.xml` · 94 linhas
+- `res/layout/fragment_detail.xml` · 102 linhas
+- `res/layout/fragment_servers.xml` · 20 linhas
+- `res/layout/fragment_settings.xml` · 85 linhas
+- `res/layout/item_disk.xml` · 21 linhas
+- `res/layout/item_server_card.xml` · 101 linhas
+- `res/layout/item_service.xml` · 29 linhas
+
+**Recursos**
+
+- `res/menu/bottom_nav_menu.xml` · 6 linhas
+- `res/values/colors.xml` · 9 linhas
+- `res/values/strings.xml` · 89 linhas
+
+Bibliotecas detetadas no código: `core-ktx`, `appcompat`, `material`, `recyclerview`, `constraintlayout`, `fragment-ktx`, `lifecycle-runtime-ktx`, `lifecycle-viewmodel-ktx`, `lifecycle-livedata-ktx`, `activity-ktx`, `kotlinx-coroutines-android`, `jsch`.
 
 ## Verificações estáticas (antes do Gradle)
 
@@ -38,8 +76,30 @@ Ainda não verificado. No servidor de build, corre `bash verificar.sh`: confirma
 
 Somas SHA-256 de todos os ficheiros em `.voltaire/sha256.txt` (confirma com `sha256sum -c .voltaire/sha256.txt`).
 
-Impressão digital do projeto: `d93e6a94fd2c782a905aa9de41d99a514dd53b6aaf93a1a5cb30e3b4b0870dbe`
+Impressão digital do projeto: `f4951dbe243f299ca31f973082bbf2cc1424ca3bcdbc1d0a616bdbcb55943dc4`
 
 | Ficheiro do modelo | SHA-256 |
 |---|---|
-| `java/pt/softelabs/monitora/MainActivity.kt` | `af7dc795cdefea90…` |
+| `java/pt/softelabs/monitora/DashboardFragment.kt` | `9c7c22ec61a844ed…` |
+| `java/pt/softelabs/monitora/DetailFragment.kt` | `5b522e2e0e2cfc37…` |
+| `java/pt/softelabs/monitora/MainActivity.kt` | `036f855f6a365a5c…` |
+| `java/pt/softelabs/monitora/MetricsParser.kt` | `7b8c4f6d1b117644…` |
+| `java/pt/softelabs/monitora/Models.kt` | `6d2d1b68e2b6c326…` |
+| `java/pt/softelabs/monitora/MonitorViewModel.kt` | `72709eb5788bba5c…` |
+| `java/pt/softelabs/monitora/Security.kt` | `cff12b93b061e224…` |
+| `java/pt/softelabs/monitora/ServersFragment.kt` | `1be4fccbac9e7ec0…` |
+| `java/pt/softelabs/monitora/SettingsFragment.kt` | `950674ae9c204caa…` |
+| `java/pt/softelabs/monitora/SshClient.kt` | `55c0aead2df353c4…` |
+| `java/pt/softelabs/monitora/Storage.kt` | `3d50d74b241cf962…` |
+| `res/layout/activity_main.xml` | `bb9f363d4d123e35…` |
+| `res/layout/dialog_server_edit.xml` | `d97dceac3af5c8a9…` |
+| `res/layout/fragment_dashboard.xml` | `aa418599e965e542…` |
+| `res/layout/fragment_detail.xml` | `34b32356e3df8e7a…` |
+| `res/layout/fragment_servers.xml` | `a378d7620ac06871…` |
+| `res/layout/fragment_settings.xml` | `2743c1950abc45eb…` |
+| `res/layout/item_disk.xml` | `25f0dae832c568dd…` |
+| `res/layout/item_server_card.xml` | `4d912b15c8c8c7bc…` |
+| `res/layout/item_service.xml` | `f93eb974b22059b1…` |
+| `res/menu/bottom_nav_menu.xml` | `0db1004c8b1b9510…` |
+| `res/values/colors.xml` | `26745956ff3bc4cd…` |
+| `res/values/strings.xml` | `c759a904ccfbd9d3…` |

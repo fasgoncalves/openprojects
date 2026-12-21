@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="vp_blue">#0D47A1</color>
+    <color name="vp_cyan">#00BCD4</color>
+    <color name="vp_green">#4CAF50</color>
+    <color name="vp_yellow">#FFC107</color>
+    <color name="vp_red">#F44336</color>
+    <color name="vp_grey">#9E9E9E</color>
+</resources>

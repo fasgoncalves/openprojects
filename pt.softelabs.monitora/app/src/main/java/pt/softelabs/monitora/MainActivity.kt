@@ -1,29 +1,62 @@
 package pt.softelabs.monitora
 
 import android.os.Bundle
-import android.view.View
-import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
 
+    private val vm: MonitorViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val tv = TextView(this)
-        tv.text = "Voltaire Pulse\n\n" +
-            "A monitorizacao real de servidores Linux via SSH nao e possivel neste ambiente.\n\n" +
-            "O pedido exige Jetpack Compose, Material Design 3, uma biblioteca SSH (JSch/SSHJ) e Android Keystore, mas a sessao atual impoe o View System, Material Design 2, o pacote pt.softelabs.monitora e nao permite adicionar bibliotecas SSH.\n\n" +
-            "Por isso, esta versao apenas apresenta este estado de incompatibilidade."
-        tv.setPadding(48, 48, 48, 48)
-        tv.setTextColor(0xFF222222.toInt())
-        tv.textSize = 16f
-        setContentView(tv)
-        ViewCompat.setOnApplyWindowInsetsListener(tv) { v, insets ->
+        val theme = vm.getTheme()
+        when (theme) {
+            0 -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+            1 -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+            else -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
+        }
+        setContentView(R.layout.activity_main)
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.container)) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(48 + bars.left, 48 + bars.top, 48 + bars.right, 48 + bars.bottom)
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
         }
+
+        if (savedInstanceState == null) {
+            showFragment(DashboardFragment())
+        }
+
+        val nav = findViewById<BottomNavigationView>(R.id.bottom_nav)
+        nav.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_dashboard -> { showFragment(DashboardFragment()); true }
+                R.id.nav_servers -> { showFragment(ServersFragment()); true }
+                R.id.nav_settings -> { showFragment(SettingsFragment()); true }
+                else -> false
+            }
+        }
+    }
+
+    private fun showFragment(f: Fragment) {
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.container, f)
+            .commit()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        vm.startMonitoring()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        vm.stopMonitoring()
     }
 }
