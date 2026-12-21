@@ -19,10 +19,10 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.tabs.TabLayoutMediator
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
-import java.util.Calendar
-import androidx.core.view.forEach
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
+import java.util.Calendar
+import androidx.core.view.forEach
 
 class MainActivity : AppCompatActivity() {
     private lateinit var vm: AppViewModel
@@ -86,11 +86,13 @@ class MainActivity : AppCompatActivity() {
         if (medId == -1L) return
         val med = vm.medsAtivos.value.firstOrNull { it.id == medId } ?: return
         val hora = intent.getStringExtra("hora") ?: return
-        val tomas = vm.tomasHoje.value.filter { it.medId == medId && it.horaPrevista == hora }
+        val tomas = vm.tomasHoje.value.filter { it.nomeMedicamento == med.nome && it.horaPrevista == hora }
         val t = tomas.firstOrNull() ?: return
-        when (acao) {
-            "tomei" -> vm.marcarToma(t, EstadoToma.TOMADA)
-            "adiar" -> vm.adiarToma(t)
+        lifecycleScope.launch {
+            when (acao) {
+                "tomei" -> vm.marcarToma(t, EstadoToma.TOMADA)
+                "adiar" -> vm.adiarToma(t)
+            }
         }
         intent.action = null
     }
@@ -115,10 +117,10 @@ class MainActivity : AppCompatActivity() {
 
     fun confirmDeleteMed(med: Medicamento) {
         MaterialAlertDialogBuilder(this)
-            .setTitle(R.string.apagar_medicamento)
-            .setMessage(getString(R.string.confirmar_apagar, med.nome))
+            .setTitle("Apagar medicamento")
+            .setMessage("Apagar " + med.nome + "?")
             .setPositiveButton(R.string.apagar) { _, _ ->
-                vm.deleteMedicamento(med)
+                lifecycleScope.launch { vm.deleteMedicamento(med) }
             }
             .setNegativeButton(R.string.cancelar, null)
             .show()
@@ -200,7 +202,7 @@ class MainActivity : AppCompatActivity() {
                     Toast.makeText(this, R.string.pelo_menos_horario, Toast.LENGTH_SHORT).show()
                     return@setPositiveButton
                 }
-                val novo = (med ?: Medicamento()).copy(
+                val novo = (med ?: Medicamento(nome)).copy(
                     nome = nome,
                     dose = etDose.text.toString().trim(),
                     notas = etNotas.text.toString().trim(),

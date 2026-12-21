@@ -1,13 +1,14 @@
-# Certificado do código · Medicacao 1.0.3
+# Certificado do código · Medicacao 1.0.4
 
-Gerado pelo VoltaireAI 1.14.0 em 2026-12-21 22:42 UTC.
+Gerado pelo VoltaireAI 1.14.0 em 2026-12-21 22:43 UTC.
 
 | | |
 |---|---|
 | Pacote | `pt.softelabs.medicacao` |
 | Linguagem | Kotlin |
 | Design | Material You |
-| Ficheiros do modelo | 20 (74 455 caracteres) |
+| Modelo | glm-5.3 |
+| Ficheiros do modelo | 20 (74 535 caracteres) |
 | Internet | sim |
 
 ## Pedidos e versões
@@ -15,12 +16,13 @@ Gerado pelo VoltaireAI 1.14.0 em 2026-12-21 22:42 UTC.
 - **v1** · 2026-12-21 21:53 UTC: App de medicação offline-first em Views + Material 3 (sem Compose). Inclui: ecrã Hoje com progresso e ações Tomei/Adiar, lista de medicamentos (ativos/arquivados) com swipe-to-delete, formulário com horários (hora + dias), histórico com filtros, definições (notificações, tema, exportar CSV). Notific
 - **v2** · 2026-12-21 22:42 UTC: Corrigi os erros de compilação em Fragments.kt: as chamadas às funções suspend (marcarToma, adiarToma, setAtivo) passam a correr dentro de lifecycleScope.launch, e o acesso ao item arrastado no MedsFragment usa adapter.currentList[position] em vez do método protegido getItem. Nenhum comportamento fo
 - **v3** · 2026-12-21 22:42 UTC: Correção automática da app (1): Fragments.kt: 'adapter' era local de outra função → passou a propriedade da classe
+- **v4** · 2026-12-21 22:43 UTC: Correção automática do build (2): Corrigi os erros de compilação com alterações mínimas: em Fragments.kt o sortedByDescending recebe agora um valor não nulo (evita a inferência falhada); em MainActivity.kt o filtro de tomas passa a usar nomeMedicamento (Toma não tem medId), as chamadas suspend (marc
 
 ## Arquitetura
 
 **Atividades**
 
-- `java/pt/softelabs/medicacao/MainActivity.kt` · 269 linhas · MainActivity
+- `java/pt/softelabs/medicacao/MainActivity.kt` · 271 linhas · MainActivity
 
 **Fragmentos**
 
@@ -79,14 +81,14 @@ Ainda não verificado. No servidor de build, corre `bash verificar.sh`: confirma
 
 Somas SHA-256 de todos os ficheiros em `.voltaire/sha256.txt` (confirma com `sha256sum -c .voltaire/sha256.txt`).
 
-Impressão digital do projeto: `07e29c238e552a4437fb3cdc96cc430a1d3441acdfcb7365ff6ec366f6bb6f4b`
+Impressão digital do projeto: `88384f881aef6b9fd117d424e62fa1fcc06a043fb272a83e908c78cca088df8c`
 
 | Ficheiro do modelo | SHA-256 |
 |---|---|
 | `java/pt/softelabs/medicacao/Adapters.kt` | `4a4418cbc7b8b9c6…` |
 | `java/pt/softelabs/medicacao/Database.kt` | `cc56aa9710cab1ea…` |
-| `java/pt/softelabs/medicacao/Fragments.kt` | `9debe3545249e80f…` |
-| `java/pt/softelabs/medicacao/MainActivity.kt` | `f22715a95edbaea5…` |
+| `java/pt/softelabs/medicacao/Fragments.kt` | `ff96568ae4685918…` |
+| `java/pt/softelabs/medicacao/MainActivity.kt` | `b175f0f71e15e656…` |
 | `java/pt/softelabs/medicacao/Models.kt` | `c752f552c37aeb96…` |
 | `java/pt/softelabs/medicacao/Notifications.kt` | `e2ad9f65da3367a9…` |
 | `java/pt/softelabs/medicacao/ViewModel.kt` | `cc61a3b6d141be2b…` |
