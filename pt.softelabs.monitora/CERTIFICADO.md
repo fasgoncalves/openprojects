@@ -1,6 +1,6 @@
 # Certificado do código · Monitora 1.0.9
 
-Gerado pelo VoltaireAI 1.10.0 em 2026-12-21 13:35 UTC.
+Gerado pelo VoltaireAI 1.11.0 em 2026-12-21 13:46 UTC.
 
 | | |
 |---|---|
@@ -8,7 +8,7 @@ Gerado pelo VoltaireAI 1.10.0 em 2026-12-21 13:35 UTC.
 | Linguagem | Kotlin |
 | Design | Material 2 |
 | Modelo | qwen3.8:27b-q4_K_M |
-| Ficheiros do modelo | 23 (96 827 caracteres) |
+| Ficheiros do modelo | 23 (96 674 caracteres) |
 | Internet | sim |
 
 ## Pedidos e versões
@@ -44,7 +44,7 @@ Gerado pelo VoltaireAI 1.10.0 em 2026-12-21 13:35 UTC.
 
 - `java/pt/softelabs/monitora/MetricsParser.kt` · 101 linhas · MetricsParser
 - `java/pt/softelabs/monitora/Models.kt` · 60 linhas · ServerConfig, Metrics, DiskInfo, SvcState, AlertLimits
-- `java/pt/softelabs/monitora/Security.kt` · 56 linhas · Security
+- `java/pt/softelabs/monitora/Security.kt` · 54 linhas · Security
 - `java/pt/softelabs/monitora/SshClient.kt` · 75 linhas · SshClient, Result
 - `java/pt/softelabs/monitora/Storage.kt` · 92 linhas · Storage
 
@@ -73,12 +73,12 @@ Bibliotecas detetadas no código: `core-ktx`, `appcompat`, `material`, `recycler
 - ✓ Delimitadores equilibrados em todos os ficheiros (nenhum ficheiro cortado).
 - ✓ Todos os tipos usados estão declarados no projeto ou importados.
 - ✓ Regras do Room: entidades com @Entity e @PrimaryKey, tabelas e colunas das queries existentes.
-- Correções automáticas aplicadas na exportação (estilos, atributos de tema, recursos duplicados, Room…): `MainActivity.kt`, `activity_main.xml`, `bottom_nav_menu.xml`, `fragment_dashboard.xml`, `item_server_card.xml`, `fragment_servers.xml`, `dialog_server_edit.xml`, `fragment_detail.xml`, `item_disk.xml`, `item_service.xml`, `fragment_settings.xml`, `SshClient.kt`, `MetricsParser.kt`, `MonitorViewModel.kt`, `DashboardFragment.kt`, `ServersFragment.kt`, `DetailFragment.kt`, `SettingsFragment.kt`.
+- Correções automáticas aplicadas na exportação (estilos, atributos de tema, recursos duplicados, Room…): `MainActivity.kt`, `activity_main.xml`, `bottom_nav_menu.xml`, `fragment_dashboard.xml`, `item_server_card.xml`, `fragment_servers.xml`, `dialog_server_edit.xml`, `fragment_detail.xml`, `item_disk.xml`, `item_service.xml`, `fragment_settings.xml`, `Security.kt`, `SshClient.kt`, `MetricsParser.kt`, `MonitorViewModel.kt`, `DashboardFragment.kt`, `ServersFragment.kt`, `DetailFragment.kt`, `SettingsFragment.kt`.
 
 ## Compilação e lint no servidor
 
 ```
-Verificação de Monitora 1.0.9 · 2026-12-21 13:34 UTC
+Verificação de Monitora 1.0.9 · 2026-12-21 13:46 UTC
 
 [OK] Integridade: ficheiros iguais aos do certificado
 [OK] Compilação: assembleDebug
@@ -86,7 +86,7 @@ Verificação de Monitora 1.0.9 · 2026-12-21 13:34 UTC
     /root/voltaire-apk-builds/voltaire/pt.softelabs.monitora/source/app/src/main/java/pt/softelabs/monitora/SshClient.kt:51: Error: Call requires API level 33 (current min is 26): java.io.ByteArrayOutputStream#toString [NewApi]
     /root/voltaire-apk-builds/voltaire/pt.softelabs.monitora/source/app/src/main/java/pt/softelabs/monitora/SshClient.kt:52: Error: Call requires API level 33 (current min is 26): java.io.ByteArrayOutputStream#toString [NewApi]
 [INFO] Testes unitários: o projeto não tem testes
-[INFO] APK debug SHA-256: 71534f3bf1de166edcb5a20914eb696eb746e939670ca05ce3a3f79d476395f3
+[INFO] APK debug SHA-256: b33bc445145177a0637010719c1bd0f8519cfa6aad6b0153c3ad08cfd582b529
 
 RESULTADO: APROVADO
 ```
@@ -95,7 +95,7 @@ RESULTADO: APROVADO
 
 Somas SHA-256 de todos os ficheiros em `.voltaire/sha256.txt` (confirma com `sha256sum -c .voltaire/sha256.txt`).
 
-Impressão digital do projeto: `5f1176e75552e0fd5895c0b186dd8abbb997929d17d3fdd05666c78a8c6d4e89`
+Impressão digital do projeto: `13c7214a35cb4aa3a0dba1530a3ab9e29c02bed4b8ba033c55560a9187c7da9e`
 
 | Ficheiro do modelo | SHA-256 |
 |---|---|
@@ -105,7 +105,7 @@ Impressão digital do projeto: `5f1176e75552e0fd5895c0b186dd8abbb997929d17d3fdd0
 | `java/pt/softelabs/monitora/MetricsParser.kt` | `6003af3e435cb4bb…` |
 | `java/pt/softelabs/monitora/Models.kt` | `6d2d1b68e2b6c326…` |
 | `java/pt/softelabs/monitora/MonitorViewModel.kt` | `1d18ed2a8a6066ca…` |
-| `java/pt/softelabs/monitora/Security.kt` | `cf7eb71963ac4b21…` |
+| `java/pt/softelabs/monitora/Security.kt` | `e23a177a6294b0a6…` |
 | `java/pt/softelabs/monitora/ServersFragment.kt` | `0b727c480b06d0a9…` |
 | `java/pt/softelabs/monitora/SettingsFragment.kt` | `23605fb5d9363853…` |
 | `java/pt/softelabs/monitora/SshClient.kt` | `851e8c8fde7ab15a…` |

@@ -30,16 +30,14 @@ class Security(private val context: Context) {
         val kg = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
         kg.init(spec)
         val key = kg.generateKey()
-        val entry = KeyStore.SecretKeyEntry(key)
-        ks.setEntry(keyAlias, entry, null)
         return key
     }
 
     fun encrypt(plain: String): String {
         val key = getKey()
-        val iv = ByteArray(12).also { Random.nextBytes(it) }
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-        cipher.init(Cipher.ENCRYPT_MODE, key, GCMParameterSpec(128, iv))
+        cipher.init(Cipher.ENCRYPT_MODE, key)
+        val iv = cipher.iv
         val ct = cipher.doFinal(plain.toByteArray(Charsets.UTF_8))
         return android.util.Base64.encodeToString(iv + ct, android.util.Base64.NO_WRAP)
     }

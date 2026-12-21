@@ -1,4 +1,4 @@
-Verificação de Monitora 1.0.9 · 2026-12-21 13:34 UTC
+Verificação de Monitora 1.0.9 · 2026-12-21 13:46 UTC
 
 [OK] Integridade: ficheiros iguais aos do certificado
 [OK] Compilação: assembleDebug
@@ -6,6 +6,6 @@ Verificação de Monitora 1.0.9 · 2026-12-21 13:34 UTC
     /root/voltaire-apk-builds/voltaire/pt.softelabs.monitora/source/app/src/main/java/pt/softelabs/monitora/SshClient.kt:51: Error: Call requires API level 33 (current min is 26): java.io.ByteArrayOutputStream#toString [NewApi]
     /root/voltaire-apk-builds/voltaire/pt.softelabs.monitora/source/app/src/main/java/pt/softelabs/monitora/SshClient.kt:52: Error: Call requires API level 33 (current min is 26): java.io.ByteArrayOutputStream#toString [NewApi]
 [INFO] Testes unitários: o projeto não tem testes
-[INFO] APK debug SHA-256: 71534f3bf1de166edcb5a20914eb696eb746e939670ca05ce3a3f79d476395f3
+[INFO] APK debug SHA-256: b33bc445145177a0637010719c1bd0f8519cfa6aad6b0153c3ad08cfd582b529
 
 RESULTADO: APROVADO
