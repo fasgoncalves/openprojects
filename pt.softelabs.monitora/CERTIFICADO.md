@@ -1,6 +1,6 @@
-# Certificado do código · Monitora 1.0.8
+# Certificado do código · Monitora 1.0.9
 
-Gerado pelo VoltaireAI 1.9.9 em 2026-12-21 12:47 UTC.
+Gerado pelo VoltaireAI 1.9.9 em 2026-12-21 13:20 UTC.
 
 | | |
 |---|---|
@@ -8,7 +8,7 @@ Gerado pelo VoltaireAI 1.9.9 em 2026-12-21 12:47 UTC.
 | Linguagem | Kotlin |
 | Design | Material 2 |
 | Modelo | qwen3.8:27b-q4_K_M |
-| Ficheiros do modelo | 23 (96 945 caracteres) |
+| Ficheiros do modelo | 23 (96 494 caracteres) |
 | Internet | sim |
 
 ## Pedidos e versões
@@ -21,6 +21,7 @@ Gerado pelo VoltaireAI 1.9.9 em 2026-12-21 12:47 UTC.
 - **v6** · 2026-12-21 11:12 UTC: Correção automática do build (1): 60 erro(s)
 - **v7** · 2026-12-21 11:49 UTC: Correção automática do build (1): 52 erro(s)
 - **v8** · 2026-12-21 12:47 UTC: Correção automática do build (1): Corrigidos os erros de compilação: escape inválido em MetricsParser, withPermit suspenso em MonitorViewModel, tipos de argumentos em ssh.execute e setKeySizes em Security.
+- **v9** · 2026-12-21 13:20 UTC: Correção automática do build (2): 41 erro(s)
 
 ## Arquitetura
 
@@ -44,7 +45,7 @@ Gerado pelo VoltaireAI 1.9.9 em 2026-12-21 12:47 UTC.
 - `java/pt/softelabs/monitora/MetricsParser.kt` · 101 linhas · MetricsParser
 - `java/pt/softelabs/monitora/Models.kt` · 60 linhas · ServerConfig, Metrics, DiskInfo, SvcState, AlertLimits
 - `java/pt/softelabs/monitora/Security.kt` · 56 linhas · Security
-- `java/pt/softelabs/monitora/SshClient.kt` · 89 linhas · SshClient, Result
+- `java/pt/softelabs/monitora/SshClient.kt` · 75 linhas · SshClient, Result
 - `java/pt/softelabs/monitora/Storage.kt` · 92 linhas · Storage
 
 **Ecrãs (layouts)**
@@ -82,7 +83,7 @@ Ainda não verificado. No servidor de build, corre `bash verificar.sh`: confirma
 
 Somas SHA-256 de todos os ficheiros em `.voltaire/sha256.txt` (confirma com `sha256sum -c .voltaire/sha256.txt`).
 
-Impressão digital do projeto: `0257f30a35ce7438db393725e68b4166fda40ee4ff88381b83b608948feacd7b`
+Impressão digital do projeto: `df5037d80a2093350ccfa58f501823bcae973a31c20b188ebf434c69ccc311b5`
 
 | Ficheiro do modelo | SHA-256 |
 |---|---|
@@ -95,7 +96,7 @@ Impressão digital do projeto: `0257f30a35ce7438db393725e68b4166fda40ee4ff88381b
 | `java/pt/softelabs/monitora/Security.kt` | `cf7eb71963ac4b21…` |
 | `java/pt/softelabs/monitora/ServersFragment.kt` | `1be4fccbac9e7ec0…` |
 | `java/pt/softelabs/monitora/SettingsFragment.kt` | `950674ae9c204caa…` |
-| `java/pt/softelabs/monitora/SshClient.kt` | `55c0aead2df353c4…` |
+| `java/pt/softelabs/monitora/SshClient.kt` | `db43659a597ceadd…` |
 | `java/pt/softelabs/monitora/Storage.kt` | `3d50d74b241cf962…` |
 | `res/layout/activity_main.xml` | `0f905205c13c0cf1…` |
 | `res/layout/dialog_server_edit.xml` | `175b21b5a41d8640…` |

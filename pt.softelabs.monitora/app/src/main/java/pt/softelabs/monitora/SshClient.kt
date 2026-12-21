@@ -3,7 +3,6 @@ package pt.softelabs.monitora
 import com.jcraft.jsch.JSch
 import com.jcraft.jsch.Session
 import com.jcraft.jsch.ChannelExec
-import com.jcraft.jsch.HostKey
 import java.io.ByteArrayOutputStream
 import java.security.MessageDigest
 import kotlinx.coroutines.Dispatchers
@@ -13,23 +12,24 @@ class SshClient {
 
     data class Result(val output: String, val error: String)
 
+    private fun connect(host: String, port: Int, user: String, password: String): Session? {
+        val jsch = JSch()
+        return try {
+            val s = jsch.getSession(user, host, port)
+            s.setPassword(password)
+            s.setConfig("StrictHostKeyChecking", "no")
+            s.connect(10000)
+            s
+        } catch (e: Exception) {
+            null
+        }
+    }
+
     suspend fun execute(
         host: String, port: Int, user: String, password: String,
         commands: List<String>
     ): Result = withContext(Dispatchers.IO) {
-        val jsch = JSch()
-        val session: Session = try {
-            jsch.setKnownHosts(null)
-            val s = jsch.getSession(user, host, port)
-            s.setPassword(password)
-            s.config.put("StrictHostKeyChecking", "no")
-            s.timeout = 10000
-            s.connect(10000)
-            s
-        } catch (e: Exception) {
-            return@withContext Result("", e.message ?: "SSH connection failed")
-        }
-
+        val session = connect(host, port, user, password) ?: return@withContext Result("", "SSH connection failed")
         try {
             val sb = StringBuilder()
             val errSb = StringBuilder()
@@ -37,7 +37,6 @@ class SshClient {
                 val channel: ChannelExec = try {
                     val c = session.openChannel("exec") as ChannelExec
                     c.setCommand(cmd)
-                    c.timeout = 15000
                     c.connect(10000)
                     c
                 } catch (e: Exception) {
@@ -48,9 +47,7 @@ class SshClient {
                     val out = ByteArrayOutputStream()
                     val err = ByteArrayOutputStream()
                     channel.setErrStream(err)
-                    channel.inputStream.use { input ->
-                        input.copyTo(out)
-                    }
+                    channel.inputStream.use { input -> input.copyTo(out) }
                     sb.appendLine(out.toString(Charsets.UTF_8))
                     errSb.appendLine(err.toString(Charsets.UTF_8))
                 } finally {
@@ -65,23 +62,12 @@ class SshClient {
 
     suspend fun getFingerprint(host: String, port: Int, user: String, password: String): String? =
         withContext(Dispatchers.IO) {
-            val jsch = JSch()
-            val session: Session = try {
-                jsch.setKnownHosts(null)
-                val s = jsch.getSession(user, host, port)
-                s.setPassword(password)
-                s.config.put("StrictHostKeyChecking", "no")
-                s.timeout = 10000
-                s.connect(10000)
-                s
-            } catch (e: Exception) {
-                return@withContext null
-            }
+            val session = connect(host, port, user, password) ?: return@withContext null
             try {
-                val key = session.hostKey
-                if (key == null) return@withContext null
+                val key = session.hostKey ?: return@withContext null
                 val md = MessageDigest.getInstance("SHA-256")
-                val hash = md.digest(key)n                return@withContext android.util.Base64.encodeToString(hash, android.util.Base64.NO_WRAP)
+                val hash = md.digest(key)
+                android.util.Base64.encodeToString(hash, android.util.Base64.NO_WRAP)
             } finally {
                 session.disconnect()
             }
