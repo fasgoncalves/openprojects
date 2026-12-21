@@ -8,7 +8,7 @@ cdcb1d9ab95f5de1ca9a4dc9686e3504ae54d590438a4d366e9384e52a09c0ca  app/src/main/j
 d2d5de5c1d5c286027a3e8c4b801aa95e0f72be5fdf36a3dda0bf6dd12583e13  app/src/main/java/pt/softelabs/gastos/DespesaDao.kt
 9777cafdaa71ae9a4508ff58a4993e6709b7ba42aed0170800905ecf54331389  app/src/main/java/pt/softelabs/gastos/DespesaViewModel.kt
 a981c3bcfbebd05acc5b0527e7ad9d86f3fe8ba8bf06ded71abd7c5444aa62ca  app/src/main/java/pt/softelabs/gastos/ListaFragment.kt
-11cba78cdfd36041d9bc680920db0a0043b3a6c3deb2631c4cb2b93f0d65d415  app/src/main/java/pt/softelabs/gastos/MainActivity.kt
+5694fbc644d6e6ab56cb220ace4d14355acfe3d8af3a458ad2fe5fbcdebe073f  app/src/main/java/pt/softelabs/gastos/MainActivity.kt
 db8aed857e4854126d088e22acabe1b89a747d826a7ad9fbbf42dd42dd75fde5  app/src/main/java/pt/softelabs/gastos/ResumoAdapter.kt
 1f1d811092dcda632eb7ab1e6d7c8a194dd7c3a0d7512045eae6a83716b25859  app/src/main/java/pt/softelabs/gastos/ResumoFragment.kt
 17bcd9265f8332c17a959ccfd624fc87df2398fa7e2041571f58facb57e40db4  app/src/main/res/drawable/ic_launcher_background.xml

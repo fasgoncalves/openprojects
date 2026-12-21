@@ -1,6 +1,6 @@
 # Certificado do código · Gastod 1.0.3
 
-Gerado pelo VoltaireAI 1.12.0 em 2026-12-21 15:35 UTC.
+Gerado pelo VoltaireAI 1.13.0 em 2026-12-21 16:04 UTC.
 
 | | |
 |---|---|
@@ -8,7 +8,7 @@ Gerado pelo VoltaireAI 1.12.0 em 2026-12-21 15:35 UTC.
 | Linguagem | Kotlin |
 | Design | Material You |
 | Modelo | qwen3.8:27b-q4_K_M |
-| Ficheiros do modelo | 16 (28 681 caracteres) |
+| Ficheiros do modelo | 16 (28 682 caracteres) |
 | Internet | sim |
 
 ## Pedidos e versões
@@ -63,18 +63,18 @@ Bibliotecas detetadas no código: `core-ktx`, `appcompat`, `material`, `recycler
 - ✓ Delimitadores equilibrados em todos os ficheiros (nenhum ficheiro cortado).
 - ✓ Todos os tipos usados estão declarados no projeto ou importados.
 - ✓ Regras do Room: entidades com @Entity e @PrimaryKey, tabelas e colunas das queries existentes.
-- Correções automáticas aplicadas na exportação (estilos, atributos de tema, recursos duplicados, Room…): `dialog_despesa.xml`.
+- Correções automáticas aplicadas na exportação (estilos, atributos de tema, recursos duplicados, Room…): `dialog_despesa.xml`, `MainActivity.kt`.
 
 ## Compilação e lint no servidor
 
 ```
-Verificação de Gastod 1.0.3 · 2026-12-21 15:34 UTC
+Verificação de Gastod 1.0.3 · 2026-12-21 16:04 UTC
 
 [OK] Integridade: ficheiros iguais aos do certificado
 [OK] Compilação: assembleDebug
 [OK] Lint: 0 errors, 36 warnings
 [INFO] Testes unitários: o projeto não tem testes
-[INFO] APK debug SHA-256: a92b05c3dfbc37c1a32675a052ffd390f6416d2b615b0ad236f30731ec618984
+[INFO] APK debug SHA-256: f3ec989667dcbad8b43b6f89d8263f8650be6a2ea2ebe32dc2bf33131e4c6424
 
 RESULTADO: APROVADO
 ```
@@ -83,7 +83,7 @@ RESULTADO: APROVADO
 
 Somas SHA-256 de todos os ficheiros em `.voltaire/sha256.txt` (confirma com `sha256sum -c .voltaire/sha256.txt`).
 
-Impressão digital do projeto: `449a0abb6ae4e84f466d32dec874cc03e6e38324de8d9209a9019308755c854b`
+Impressão digital do projeto: `fe70f881024255b27844d402c34941fb1d2c09a69eb2de1e01b20183582cb85c`
 
 | Ficheiro do modelo | SHA-256 |
 |---|---|
@@ -93,7 +93,7 @@ Impressão digital do projeto: `449a0abb6ae4e84f466d32dec874cc03e6e38324de8d9209
 | `java/pt/softelabs/gastos/DespesaDao.kt` | `d2d5de5c1d5c2860…` |
 | `java/pt/softelabs/gastos/DespesaViewModel.kt` | `9777cafdaa71ae9a…` |
 | `java/pt/softelabs/gastos/ListaFragment.kt` | `a981c3bcfbebd05a…` |
-| `java/pt/softelabs/gastos/MainActivity.kt` | `11cba78cdfd36041…` |
+| `java/pt/softelabs/gastos/MainActivity.kt` | `5694fbc644d6e6ab…` |
 | `java/pt/softelabs/gastos/ResumoAdapter.kt` | `db8aed857e485412…` |
 | `java/pt/softelabs/gastos/ResumoFragment.kt` | `1f1d811092dcda63…` |
 | `res/layout/activity_main.xml` | `8172ac41a2dbb726…` |

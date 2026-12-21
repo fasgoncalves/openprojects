@@ -37,7 +37,7 @@ class MainActivity : AppCompatActivity() {
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.fabNova)) { v, insets ->
             val b = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom
-            v.translationY = b.toFloat()
+            v.translationY = -b.toFloat()
             insets
         }
 
