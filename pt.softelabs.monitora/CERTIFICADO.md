@@ -1,6 +1,6 @@
-# Certificado do código · Monitora 1.0.7
+# Certificado do código · Monitora 1.0.8
 
-Gerado pelo VoltaireAI 1.9.8 em 2026-12-21 11:49 UTC.
+Gerado pelo VoltaireAI 1.9.9 em 2026-12-21 12:47 UTC.
 
 | | |
 |---|---|
@@ -8,7 +8,7 @@ Gerado pelo VoltaireAI 1.9.8 em 2026-12-21 11:49 UTC.
 | Linguagem | Kotlin |
 | Design | Material 2 |
 | Modelo | qwen3.8:27b-q4_K_M |
-| Ficheiros do modelo | 23 (96 801 caracteres) |
+| Ficheiros do modelo | 23 (96 945 caracteres) |
 | Internet | sim |
 
 ## Pedidos e versões
@@ -20,6 +20,7 @@ Gerado pelo VoltaireAI 1.9.8 em 2026-12-21 11:49 UTC.
 - **v5** · 2026-12-21 03:14 UTC: Correção automática do build (3): Corrigi o erro de compilação do XML: o atributo app:cardCornerRadius e app:cardElevation usavam o namespace app sem o declarar na raiz do fragment_settings.xml. Adicionei xmlns:app ao ScrollView (mínima alteração, sem tocar em outros ficheiros).
 - **v6** · 2026-12-21 11:12 UTC: Correção automática do build (1): 60 erro(s)
 - **v7** · 2026-12-21 11:49 UTC: Correção automática do build (1): 52 erro(s)
+- **v8** · 2026-12-21 12:47 UTC: Correção automática do build (1): Corrigidos os erros de compilação: escape inválido em MetricsParser, withPermit suspenso em MonitorViewModel, tipos de argumentos em ssh.execute e setKeySizes em Security.
 
 ## Arquitetura
 
@@ -36,7 +37,7 @@ Gerado pelo VoltaireAI 1.9.8 em 2026-12-21 11:49 UTC.
 
 **ViewModels**
 
-- `java/pt/softelabs/monitora/MonitorViewModel.kt` · 275 linhas · MonitorViewModel
+- `java/pt/softelabs/monitora/MonitorViewModel.kt` · 280 linhas · MonitorViewModel
 
 **Lógica e utilitários**
 
@@ -81,17 +82,17 @@ Ainda não verificado. No servidor de build, corre `bash verificar.sh`: confirma
 
 Somas SHA-256 de todos os ficheiros em `.voltaire/sha256.txt` (confirma com `sha256sum -c .voltaire/sha256.txt`).
 
-Impressão digital do projeto: `4d4787b700d2aeb96071efbf19f9814dff200668955c6e1cb808dcb18dba5d24`
+Impressão digital do projeto: `0257f30a35ce7438db393725e68b4166fda40ee4ff88381b83b608948feacd7b`
 
 | Ficheiro do modelo | SHA-256 |
 |---|---|
 | `java/pt/softelabs/monitora/DashboardFragment.kt` | `85e8bf7fb7847d3d…` |
 | `java/pt/softelabs/monitora/DetailFragment.kt` | `5b522e2e0e2cfc37…` |
 | `java/pt/softelabs/monitora/MainActivity.kt` | `036f855f6a365a5c…` |
-| `java/pt/softelabs/monitora/MetricsParser.kt` | `7b8c4f6d1b117644…` |
+| `java/pt/softelabs/monitora/MetricsParser.kt` | `75cf0f1d36df2e09…` |
 | `java/pt/softelabs/monitora/Models.kt` | `6d2d1b68e2b6c326…` |
-| `java/pt/softelabs/monitora/MonitorViewModel.kt` | `39015074d366853a…` |
-| `java/pt/softelabs/monitora/Security.kt` | `cff12b93b061e224…` |
+| `java/pt/softelabs/monitora/MonitorViewModel.kt` | `1f1b3c8cfd05f721…` |
+| `java/pt/softelabs/monitora/Security.kt` | `cf7eb71963ac4b21…` |
 | `java/pt/softelabs/monitora/ServersFragment.kt` | `1be4fccbac9e7ec0…` |
 | `java/pt/softelabs/monitora/SettingsFragment.kt` | `950674ae9c204caa…` |
 | `java/pt/softelabs/monitora/SshClient.kt` | `55c0aead2df353c4…` |

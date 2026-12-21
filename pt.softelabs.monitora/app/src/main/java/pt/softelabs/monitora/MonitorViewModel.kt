@@ -84,7 +84,12 @@ class MonitorViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             val jobs = _servers.value.map { server ->
                 launch {
-                    semaphore.withPermit { refreshServer(server) }
+                    semaphore.acquire()
+                    try {
+                        refreshServer(server)
+                    } finally {
+                        semaphore.release()
+                    }
                 }
             }
             jobs.forEach { it.join() }
