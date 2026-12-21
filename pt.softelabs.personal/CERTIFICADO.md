@@ -1,6 +1,6 @@
 # Certificado do código · Personal 1.0.3
 
-Gerado pelo VoltaireAI 1.14.1 em 2026-12-21 23:08 UTC.
+Gerado pelo VoltaireAI 1.14.1 em 2026-12-21 23:09 UTC.
 
 | | |
 |---|---|
@@ -68,7 +68,17 @@ Bibliotecas detetadas no código: `appcompat`, `material`, `recyclerview`, `acti
 
 ## Compilação e lint no servidor
 
-Ainda não verificado. No servidor de build, corre `bash verificar.sh`: confirma a integridade, compila (`assembleDebug`), corre o lint e os testes unitários e escreve o resultado em `verificacao.txt`. Na VoltaireAI, ⋮ → Compilar no servidor faz isto sozinho.
+```
+Verificação de Personal 1.0.3 · 2026-12-21 23:09 UTC
+
+[OK] Integridade: ficheiros iguais aos do certificado
+[OK] Compilação: assembleDebug
+[OK] Lint: 0 errors, 20 warnings
+[INFO] Testes unitários: o projeto não tem testes
+[INFO] APK debug SHA-256: 15abb1967972c0d18013ad283f616cb93b642b65c62c739c91084e766e386e0c
+
+RESULTADO: APROVADO
+```
 
 ## Integridade
 

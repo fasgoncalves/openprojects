@@ -1,0 +1,9 @@
+Verificação de Personal 1.0.3 · 2026-12-21 23:09 UTC
+
+[OK] Integridade: ficheiros iguais aos do certificado
+[OK] Compilação: assembleDebug
+[OK] Lint: 0 errors, 20 warnings
+[INFO] Testes unitários: o projeto não tem testes
+[INFO] APK debug SHA-256: 15abb1967972c0d18013ad283f616cb93b642b65c62c739c91084e766e386e0c
+
+RESULTADO: APROVADO
