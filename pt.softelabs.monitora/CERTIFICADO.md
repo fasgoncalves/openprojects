@@ -1,6 +1,6 @@
-# Certificado do código · Monitora 1.0.2
+# Certificado do código · Monitora 1.0.3
 
-Gerado pelo VoltaireAI 1.9.1 em 2026-12-21 02:28 UTC.
+Gerado pelo VoltaireAI 1.9.1 em 2026-12-21 02:41 UTC.
 
 | | |
 |---|---|
@@ -8,13 +8,14 @@ Gerado pelo VoltaireAI 1.9.1 em 2026-12-21 02:28 UTC.
 | Linguagem | Kotlin |
 | Design | Material 2 |
 | Modelo | qwen3.8:27b-q4_K_M |
-| Ficheiros do modelo | 23 (96 499 caracteres) |
+| Ficheiros do modelo | 23 (96 555 caracteres) |
 | Internet | sim |
 
 ## Pedidos e versões
 
 - **v1** · 2026-12-20 21:14 UTC: Não é possível implementar o pedido tal como especificado. O pedido exige Jetpack Compose, Material Design 3, uma biblioteca SSH (JSch/SSHJ), Android Keystore/AES-GCM, WorkManager e um pacote diferente (pt.softelabs.voltairepulse), mas o ambiente de execução fixo desta sessão impõe: Kotlin + View Sy
 - **v2** · 2026-12-21 02:28 UTC: Voltaire Pulse implementado com Views + Material Design 2 (substituição de Compose/M3), pacote pt.softelabs.monitora e JSch para SSH. Inclui: gestão de servidores (adicionar/editar/eliminar/duplicar/testar), credenciais cifradas com AES-GCM + Android Keystore, fingerprints SSH com confirmação e bloq
+- **v3** · 2026-12-21 02:41 UTC: Correção automática do build (1): Corrigi o erro de compilação do XML: a linha 67 usava o prefixo app: sem declarar o namespace app no elemento raiz. Adicionei xmlns:app ao ScrollView (mínima alteração).
 
 ## Arquitetura
 
@@ -44,7 +45,7 @@ Gerado pelo VoltaireAI 1.9.1 em 2026-12-21 02:28 UTC.
 **Ecrãs (layouts)**
 
 - `res/layout/activity_main.xml` · 27 linhas
-- `res/layout/dialog_server_edit.xml` · 145 linhas
+- `res/layout/dialog_server_edit.xml` · 146 linhas
 - `res/layout/fragment_dashboard.xml` · 94 linhas
 - `res/layout/fragment_detail.xml` · 102 linhas
 - `res/layout/fragment_servers.xml` · 20 linhas
@@ -76,7 +77,7 @@ Ainda não verificado. No servidor de build, corre `bash verificar.sh`: confirma
 
 Somas SHA-256 de todos os ficheiros em `.voltaire/sha256.txt` (confirma com `sha256sum -c .voltaire/sha256.txt`).
 
-Impressão digital do projeto: `f4951dbe243f299ca31f973082bbf2cc1424ca3bcdbc1d0a616bdbcb55943dc4`
+Impressão digital do projeto: `0c64333ce4935e9ceb3a7768e305fb1373a594ad0e7db34e575ca91c7ce67550`
 
 | Ficheiro do modelo | SHA-256 |
 |---|---|
@@ -92,7 +93,7 @@ Impressão digital do projeto: `f4951dbe243f299ca31f973082bbf2cc1424ca3bcdbc1d0a
 | `java/pt/softelabs/monitora/SshClient.kt` | `55c0aead2df353c4…` |
 | `java/pt/softelabs/monitora/Storage.kt` | `3d50d74b241cf962…` |
 | `res/layout/activity_main.xml` | `bb9f363d4d123e35…` |
-| `res/layout/dialog_server_edit.xml` | `d97dceac3af5c8a9…` |
+| `res/layout/dialog_server_edit.xml` | `e4e5f13f6a586bbc…` |
 | `res/layout/fragment_dashboard.xml` | `aa418599e965e542…` |
 | `res/layout/fragment_detail.xml` | `34b32356e3df8e7a…` |
 | `res/layout/fragment_servers.xml` | `a378d7620ac06871…` |
