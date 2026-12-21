@@ -1,6 +1,6 @@
 # Certificado do código · Gastod 1.0.3
 
-Gerado pelo VoltaireAI 1.13.2 em 2026-12-21 16:20 UTC.
+Gerado pelo VoltaireAI 1.13.3 em 2026-12-21 16:27 UTC.
 
 | | |
 |---|---|
@@ -68,7 +68,7 @@ Bibliotecas detetadas no código: `core-ktx`, `appcompat`, `material`, `recycler
 ## Compilação e lint no servidor
 
 ```
-Verificação de Gastod 1.0.3 · 2026-12-21 16:19 UTC
+Verificação de Gastod 1.0.3 · 2026-12-21 16:26 UTC
 
 [OK] Integridade: ficheiros iguais aos do certificado
 [OK] Compilação: assembleDebug
