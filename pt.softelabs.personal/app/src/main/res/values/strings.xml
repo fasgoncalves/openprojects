@@ -1,0 +1,22 @@
+<resources>
+    <string name="tab_notes">Notas</string>
+    <string name="tab_ask">Perguntar</string>
+    <string name="new_note">Nova nota</string>
+    <string name="edit_note">Editar nota</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="hint_title">Título</string>
+    <string name="hint_text">Conteúdo da nota</string>
+    <string name="hint_question">O que disse sobre a reunião com o João?</string>
+    <string name="ask">Perguntar</string>
+    <string name="mode_hybrid">Híbrida (semântica + palavras-chave)</string>
+    <string name="mode_keyword">Só palavras-chave</string>
+    <string name="show_score">Mostrar pontuação</string>
+    <string name="err_title">Indique um título</string>
+    <string name="err_text">Escreva o conteúdo</string>
+    <string name="empty_notes">Ainda não tem notas. Toque no botão para criar a primeira.</string>
+    <string name="empty_results">Sem resultados para essa pergunta.</string>
+    <string name="results">Resultados</string>
+    <string name="note_deleted">Nota apagada</string>
+    <string name="subtitle">Arquivo pessoal pesquisável e conversacional</string>
+</resources>

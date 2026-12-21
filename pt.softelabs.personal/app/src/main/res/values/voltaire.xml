@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name" translatable="false">Personal</string>
+    <style name="VoltaireTheme" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#006F64</item>
+        <item name="colorSecondary">#4A635E</item>
+    </style>
+</resources>

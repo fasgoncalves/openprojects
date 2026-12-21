@@ -1,0 +1,7 @@
+<resources>
+    <string name="record">Gravar</string>
+    <string name="stop_recording">Parar</string>
+    <string name="play_audio">Ouvir áudio</string>
+    <string name="no_speech">Não foi captada nenhuma fala.</string>
+    <string name="detail_empty">Selecione uma nota para ver os detalhes e ouvir o áudio original.</string>
+</resources>
