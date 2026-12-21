@@ -19,4 +19,8 @@
     <string name="results">Resultados</string>
     <string name="note_deleted">Nota apagada</string>
     <string name="subtitle">Arquivo pessoal pesquisável e conversacional</string>
+    <string name="search_notes">Pesquisar nas notas</string>
+    <string name="detail">Detalhe da nota</string>
+    <string name="close">Fechar</string>
+    <string name="no_results_filter">Nenhuma nota corresponde à pesquisa.</string>
 </resources>

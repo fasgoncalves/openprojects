@@ -1,7 +1,9 @@
 package pt.softelabs.personal
 
 import android.media.MediaPlayer
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
@@ -13,6 +15,8 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.textfield.TextInputEditText
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -32,13 +36,13 @@ class NoteAdapter(private val onClick: (Note) -> Unit) :
         val preview = v.findViewById<TextView>(R.id.notePreview)
     }
 
-    override fun onCreateViewHolder(parent: android.view.ViewGroup, viewType: Int): Holder =
-        Holder(android.view.LayoutInflater.from(parent.context)
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder =
+        Holder(LayoutInflater.from(parent.context)
             .inflate(R.layout.item_note, parent, false))
 
     override fun onBindViewHolder(h: Holder, pos: Int) {
         val n = currentList[pos]
-        val fmt = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale("pt", "PT"))
+        val fmt = SimpleDateFormat("dd/MM/yyyy 'às' HH:mm", Locale("pt", "PT"))
         h.title.text = n.title
         h.date.text = fmt.format(n.createdAt)
         h.preview.text = n.text
@@ -48,19 +52,13 @@ class NoteAdapter(private val onClick: (Note) -> Unit) :
 
 class NotesFragment : Fragment(R.layout.fragment_notes) {
     private val vm: NotesViewModel by activityViewModels()
+    private val query = MutableStateFlow("")
     private lateinit var adapter: NoteAdapter
     private lateinit var recycler: RecyclerView
     private lateinit var btnRecord: MaterialButton
-    private var empty: View? = null
+    private lateinit var empty: TextView
     private var recorder: VoiceRecorder? = null
     private var player: MediaPlayer? = null
-    private var detailCard: View? = null
-    private var detailTitle: TextView? = null
-    private var detailText: TextView? = null
-    private var detailEmpty: View? = null
-    private var btnPlay: MaterialButton? = null
-    private var btnEdit: MaterialButton? = null
-    private var selected: Note? = null
 
     override fun onViewCreated(view: View, savedInstanceState: android.os.Bundle?) {
         recycler = view.findViewById(R.id.recycler)
@@ -86,21 +84,32 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
         }).attachToRecyclerView(recycler)
 
         btnRecord.setOnClickListener { toggleRecording() }
-        btnPlay?.setOnClickListener { selected?.let { n -> play(n.id) } }
-        btnEdit?.setOnClickListener {
-            selected?.let { NoteEditDialog.show(this, vm, it) }
-        }
         view.findViewById<View>(R.id.fab).setOnClickListener {
             NoteEditDialog.show(this, vm, null)
         }
 
+        view.findViewById<TextInputEditText>(R.id.inputSearch)
+            .addTextChangedListener(object : android.text.TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                override fun afterTextChanged(s: android.text.Editable?) {
+                    query.value = s?.toString()?.trim().orEmpty()
+                }
+            })
+
         lifecycleScope.launch {
-            vm.notes.collect { list ->
+            kotlinx.coroutines.flow.combine(vm.notes, query) { list, q ->
+                if (q.isEmpty()) list
+                else list.filter {
+                    it.title.contains(q, true) || it.text.contains(q, true)
+                }
+            }.collect { list ->
                 adapter.submitList(list)
-                empty?.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
-                val sel = selected
-                if (sel != null) list.firstOrNull { it.id == sel.id }
-                    ?.let { selected = it; bindDetail(it) }
+                empty.text = getString(
+                    if (query.value.isEmpty()) R.string.empty_notes
+                    else R.string.no_results_filter
+                )
+                empty.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
             }
         }
     }
@@ -124,30 +133,24 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
     }
 
     private fun openNote(n: Note) {
-        if (detailCard != null) {
-            selected = n
-            bindDetail(n)
-        } else {
-            val b = MaterialAlertDialogBuilder(requireContext())
-                .setTitle(n.title)
-                .setPositiveButton(R.string.edit_note) { _, _ ->
-                    NoteEditDialog.show(this, vm, n)
-                }
-                .setNegativeButton(R.string.cancel, null)
-            if (vm.audioFile(n.id) != null) {
-                b.setNeutralButton(R.string.play_audio) { _, _ -> play(n.id) }
-            }
-            b.show()
+        val view = layoutInflater.inflate(R.layout.dialog_detail, null)
+        val fmt = SimpleDateFormat("dd/MM/yyyy 'às' HH:mm", Locale("pt", "PT"))
+        view.findViewById<TextView>(R.id.detailTitle).text = n.title
+        view.findViewById<TextView>(R.id.detailDate).text = fmt.format(n.createdAt)
+        view.findViewById<TextView>(R.id.detailText).text = n.text
+        val btnPlay = view.findViewById<MaterialButton>(R.id.btnPlay)
+        if (vm.audioFile(n.id) != null) {
+            btnPlay.visibility = View.VISIBLE
+            btnPlay.setOnClickListener { play(n.id) }
         }
-    }
-
-    private fun bindDetail(n: Note) {
-        detailTitle?.text = n.title
-        detailText?.text = n.text
-        detailText?.visibility = View.VISIBLE
-        detailEmpty?.visibility = View.GONE
-        btnPlay?.visibility =
-            if (vm.audioFile(n.id) != null) View.VISIBLE else View.GONE
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.detail)
+            .setView(view)
+            .setPositiveButton(R.string.edit_note) { _, _ ->
+                NoteEditDialog.show(this, vm, n)
+            }
+            .setNegativeButton(R.string.close, null)
+            .show()
     }
 
     private fun play(id: Long) {

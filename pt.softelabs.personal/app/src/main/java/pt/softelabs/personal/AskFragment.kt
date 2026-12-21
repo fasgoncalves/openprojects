@@ -1,6 +1,8 @@
 package pt.softelabs.personal
 
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
@@ -38,8 +40,8 @@ class ResultAdapter(
 
     private val fmt = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale("pt", "PT"))
 
-    override fun onCreateViewHolder(parent: android.view.ViewGroup, viewType: Int): Holder =
-        Holder(android.view.LayoutInflater.from(parent.context)
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder =
+        Holder(LayoutInflater.from(parent.context)
             .inflate(R.layout.item_result, parent, false))
 
     override fun onBindViewHolder(h: Holder, pos: Int) {
@@ -59,6 +61,7 @@ class AskFragment : Fragment(R.layout.fragment_ask) {
     private lateinit var recycler: RecyclerView
     private lateinit var empty: View
     private var showScore = false
+    private var asked = false
 
     override fun onViewCreated(view: View, savedInstanceState: android.os.Bundle?) {
         recycler = view.findViewById(R.id.recycler)
@@ -81,20 +84,28 @@ class AskFragment : Fragment(R.layout.fragment_ask) {
             adapter.notifyDataSetChanged()
         }
 
-        view.findViewById<MaterialButton>(R.id.btnAsk).setOnClickListener {
+        fun doAsk() {
             val q = inputQ.text?.toString()?.trim().orEmpty()
             if (q.isEmpty()) {
                 layoutQ.error = getString(R.string.err_text)
-                return@setOnClickListener
+                return
             }
             layoutQ.error = null
+            asked = true
             vm.ask(q, hybrid.isChecked)
+        }
+
+        view.findViewById<MaterialButton>(R.id.btnAsk).setOnClickListener { doAsk() }
+        inputQ.setOnEditorActionListener { _, _, _ ->
+            doAsk()
+            true
         }
 
         lifecycleScope.launch {
             vm.results.collect {
                 adapter.submitList(it)
-                empty.visibility = if (it.isEmpty()) View.VISIBLE else View.GONE
+                empty.visibility =
+                    if (it.isEmpty() && asked) View.VISIBLE else View.GONE
             }
         }
     }
