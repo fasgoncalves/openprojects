@@ -1,6 +1,6 @@
 # Certificado do código · Gastod 1.0.3
 
-Gerado pelo VoltaireAI 1.12.0 em 2026-12-21 15:34 UTC.
+Gerado pelo VoltaireAI 1.12.0 em 2026-12-21 15:35 UTC.
 
 | | |
 |---|---|
@@ -67,7 +67,17 @@ Bibliotecas detetadas no código: `core-ktx`, `appcompat`, `material`, `recycler
 
 ## Compilação e lint no servidor
 
-Ainda não verificado. No servidor de build, corre `bash verificar.sh`: confirma a integridade, compila (`assembleDebug`), corre o lint e os testes unitários e escreve o resultado em `verificacao.txt`. Na VoltaireAI, ⋮ → Compilar no servidor faz isto sozinho.
+```
+Verificação de Gastod 1.0.3 · 2026-12-21 15:34 UTC
+
+[OK] Integridade: ficheiros iguais aos do certificado
+[OK] Compilação: assembleDebug
+[OK] Lint: 0 errors, 36 warnings
+[INFO] Testes unitários: o projeto não tem testes
+[INFO] APK debug SHA-256: a92b05c3dfbc37c1a32675a052ffd390f6416d2b615b0ad236f30731ec618984
+
+RESULTADO: APROVADO
+```
 
 ## Integridade
 

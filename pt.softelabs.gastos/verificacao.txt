@@ -1,0 +1,9 @@
+Verificação de Gastod 1.0.3 · 2026-12-21 15:34 UTC
+
+[OK] Integridade: ficheiros iguais aos do certificado
+[OK] Compilação: assembleDebug
+[OK] Lint: 0 errors, 36 warnings
+[INFO] Testes unitários: o projeto não tem testes
+[INFO] APK debug SHA-256: a92b05c3dfbc37c1a32675a052ffd390f6416d2b615b0ad236f30731ec618984
+
+RESULTADO: APROVADO
