@@ -1,4 +1,4 @@
-Verificação de Gastod 1.0.3 · 2026-12-21 16:26 UTC
+Verificação de Gastod 1.0.3 · 2026-12-21 16:40 UTC
 
 [OK] Integridade: ficheiros iguais aos do certificado
 [OK] Compilação: assembleDebug
