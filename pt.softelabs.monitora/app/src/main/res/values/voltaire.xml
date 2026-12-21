@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name" translatable="false">Monitora</string>
+    <style name="VoltaireTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#006F64</item>
+        <item name="colorPrimaryVariant">#004D45</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#4A635E</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+    </style>
+</resources>
