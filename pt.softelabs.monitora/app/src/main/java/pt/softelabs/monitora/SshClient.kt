@@ -66,7 +66,7 @@ class SshClient {
             try {
                 val key = session.hostKey ?: return@withContext null
                 val md = MessageDigest.getInstance("SHA-256")
-                val hash = md.digest(key)
+                val hash = md.digest(android.util.Base64.decode(key.key, android.util.Base64.DEFAULT))
                 android.util.Base64.encodeToString(hash, android.util.Base64.NO_WRAP)
             } finally {
                 session.disconnect()

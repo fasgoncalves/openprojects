@@ -1,6 +1,6 @@
 # Certificado do código · Monitora 1.0.9
 
-Gerado pelo VoltaireAI 1.9.9 em 2026-12-21 13:20 UTC.
+Gerado pelo VoltaireAI 1.10.0 em 2026-12-21 13:32 UTC.
 
 | | |
 |---|---|
@@ -8,7 +8,7 @@ Gerado pelo VoltaireAI 1.9.9 em 2026-12-21 13:20 UTC.
 | Linguagem | Kotlin |
 | Design | Material 2 |
 | Modelo | qwen3.8:27b-q4_K_M |
-| Ficheiros do modelo | 23 (96 494 caracteres) |
+| Ficheiros do modelo | 23 (96 827 caracteres) |
 | Internet | sim |
 
 ## Pedidos e versões
@@ -32,8 +32,8 @@ Gerado pelo VoltaireAI 1.9.9 em 2026-12-21 13:20 UTC.
 **Fragmentos**
 
 - `java/pt/softelabs/monitora/DashboardFragment.kt` · 167 linhas · DashboardFragment, ServerCardAdapter, VH
-- `java/pt/softelabs/monitora/DetailFragment.kt` · 148 linhas · DetailFragment, DiskAdapter, VH, SvcAdapter
-- `java/pt/softelabs/monitora/ServersFragment.kt` · 183 linhas · ServersFragment, ServerListAdapter, VH
+- `java/pt/softelabs/monitora/DetailFragment.kt` · 150 linhas · DetailFragment, DiskAdapter, VH, SvcAdapter
+- `java/pt/softelabs/monitora/ServersFragment.kt` · 184 linhas · ServersFragment, ServerListAdapter, VH
 - `java/pt/softelabs/monitora/SettingsFragment.kt` · 70 linhas · SettingsFragment
 
 **ViewModels**
@@ -66,37 +66,49 @@ Gerado pelo VoltaireAI 1.9.9 em 2026-12-21 13:20 UTC.
 - `res/values/colors.xml` · 9 linhas
 - `res/values/strings.xml` · 89 linhas
 
-Bibliotecas detetadas no código: `core-ktx`, `appcompat`, `material`, `recyclerview`, `constraintlayout`, `fragment-ktx`, `lifecycle-runtime-ktx`, `lifecycle-viewmodel-ktx`, `lifecycle-livedata-ktx`, `activity-ktx`, `kotlinx-coroutines-android`, `jsch`.
+Bibliotecas detetadas no código: `core-ktx`, `appcompat`, `material`, `recyclerview`, `constraintlayout`, `activity-ktx`, `fragment-ktx`, `lifecycle-runtime-ktx`, `lifecycle-viewmodel-ktx`, `lifecycle-livedata-ktx`, `kotlinx-coroutines-android`, `jsch`.
 
 ## Verificações estáticas (antes do Gradle)
 
 - ✓ Delimitadores equilibrados em todos os ficheiros (nenhum ficheiro cortado).
 - ✓ Todos os tipos usados estão declarados no projeto ou importados.
 - ✓ Regras do Room: entidades com @Entity e @PrimaryKey, tabelas e colunas das queries existentes.
-- Correções automáticas aplicadas na exportação (estilos, atributos de tema, recursos duplicados, Room…): `activity_main.xml`, `bottom_nav_menu.xml`, `fragment_dashboard.xml`, `item_server_card.xml`, `fragment_servers.xml`, `dialog_server_edit.xml`, `fragment_detail.xml`, `item_disk.xml`, `item_service.xml`, `fragment_settings.xml`.
+- Correções automáticas aplicadas na exportação (estilos, atributos de tema, recursos duplicados, Room…): `MainActivity.kt`, `activity_main.xml`, `bottom_nav_menu.xml`, `fragment_dashboard.xml`, `item_server_card.xml`, `fragment_servers.xml`, `dialog_server_edit.xml`, `fragment_detail.xml`, `item_disk.xml`, `item_service.xml`, `fragment_settings.xml`, `SshClient.kt`, `MetricsParser.kt`, `MonitorViewModel.kt`, `DashboardFragment.kt`, `ServersFragment.kt`, `DetailFragment.kt`, `SettingsFragment.kt`.
 
 ## Compilação e lint no servidor
 
-Ainda não verificado. No servidor de build, corre `bash verificar.sh`: confirma a integridade, compila (`assembleDebug`), corre o lint e os testes unitários e escreve o resultado em `verificacao.txt`. Na VoltaireAI, ⋮ → Compilar no servidor faz isto sozinho.
+```
+Verificação de Monitora 1.0.9 · 2026-12-21 13:32 UTC
+
+[OK] Integridade: ficheiros iguais aos do certificado
+[OK] Compilação: assembleDebug
+[AVISO] Lint: 2 errors, 95 warnings (relatório em app/build/reports/lint-results-debug.html)
+    /root/voltaire-apk-builds/voltaire/pt.softelabs.monitora/source/app/src/main/java/pt/softelabs/monitora/SshClient.kt:51: Error: Call requires API level 33 (current min is 26): java.io.ByteArrayOutputStream#toString [NewApi]
+    /root/voltaire-apk-builds/voltaire/pt.softelabs.monitora/source/app/src/main/java/pt/softelabs/monitora/SshClient.kt:52: Error: Call requires API level 33 (current min is 26): java.io.ByteArrayOutputStream#toString [NewApi]
+[INFO] Testes unitários: o projeto não tem testes
+[INFO] APK debug SHA-256: 71534f3bf1de166edcb5a20914eb696eb746e939670ca05ce3a3f79d476395f3
+
+RESULTADO: APROVADO
+```
 
 ## Integridade
 
 Somas SHA-256 de todos os ficheiros em `.voltaire/sha256.txt` (confirma com `sha256sum -c .voltaire/sha256.txt`).
 
-Impressão digital do projeto: `df5037d80a2093350ccfa58f501823bcae973a31c20b188ebf434c69ccc311b5`
+Impressão digital do projeto: `5f1176e75552e0fd5895c0b186dd8abbb997929d17d3fdd05666c78a8c6d4e89`
 
 | Ficheiro do modelo | SHA-256 |
 |---|---|
-| `java/pt/softelabs/monitora/DashboardFragment.kt` | `85e8bf7fb7847d3d…` |
-| `java/pt/softelabs/monitora/DetailFragment.kt` | `5b522e2e0e2cfc37…` |
-| `java/pt/softelabs/monitora/MainActivity.kt` | `036f855f6a365a5c…` |
-| `java/pt/softelabs/monitora/MetricsParser.kt` | `75cf0f1d36df2e09…` |
+| `java/pt/softelabs/monitora/DashboardFragment.kt` | `b79957cbd5e7e349…` |
+| `java/pt/softelabs/monitora/DetailFragment.kt` | `3aab3d0e1de682d9…` |
+| `java/pt/softelabs/monitora/MainActivity.kt` | `6bcf20f5ec3ca948…` |
+| `java/pt/softelabs/monitora/MetricsParser.kt` | `6003af3e435cb4bb…` |
 | `java/pt/softelabs/monitora/Models.kt` | `6d2d1b68e2b6c326…` |
-| `java/pt/softelabs/monitora/MonitorViewModel.kt` | `1f1b3c8cfd05f721…` |
+| `java/pt/softelabs/monitora/MonitorViewModel.kt` | `1d18ed2a8a6066ca…` |
 | `java/pt/softelabs/monitora/Security.kt` | `cf7eb71963ac4b21…` |
-| `java/pt/softelabs/monitora/ServersFragment.kt` | `1be4fccbac9e7ec0…` |
-| `java/pt/softelabs/monitora/SettingsFragment.kt` | `950674ae9c204caa…` |
-| `java/pt/softelabs/monitora/SshClient.kt` | `db43659a597ceadd…` |
+| `java/pt/softelabs/monitora/ServersFragment.kt` | `0b727c480b06d0a9…` |
+| `java/pt/softelabs/monitora/SettingsFragment.kt` | `23605fb5d9363853…` |
+| `java/pt/softelabs/monitora/SshClient.kt` | `851e8c8fde7ab15a…` |
 | `java/pt/softelabs/monitora/Storage.kt` | `3d50d74b241cf962…` |
 | `res/layout/activity_main.xml` | `0f905205c13c0cf1…` |
 | `res/layout/dialog_server_edit.xml` | `175b21b5a41d8640…` |

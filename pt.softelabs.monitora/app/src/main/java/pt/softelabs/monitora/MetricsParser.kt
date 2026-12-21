@@ -8,7 +8,7 @@ object MetricsParser {
             val parts = line.split(":")
             if (parts.size < 2) continue
             val key = parts[0].trim()
-            val valStr = parts[1].trim().split("\\s").firstOrNull()?.toLongOrNull() ?: continue
+            val valStr = parts[1].trim().split(Regex("\\s")).firstOrNull()?.toLongOrNull() ?: continue
             map[key] = valStr
         }
         return map

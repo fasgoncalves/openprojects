@@ -6,13 +6,15 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import androidx.fragment.app.activityViewModels
 
 class DetailFragment : Fragment() {
 
-    private val vm: MonitorViewModel by viewModels()
+    private val vm: MonitorViewModel by activityViewModels()
     private var serverId: String = ""
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, saved: Bundle?): View {
@@ -36,8 +38,8 @@ class DetailFragment : Fragment() {
             adapter = svcAdapter
         }
 
-        vm.metrics.observe(viewLifecycleOwner) { map ->
-            val m = map[serverId] ?: return@observe
+        viewLifecycleOwner.lifecycleScope.launch { vm.metrics.collect { map ->
+            val m = map[serverId] ?: return@collect
             view.findViewById<TextView>(R.id.detail_status).text =
                 if (m.online) getString(R.string.vp_active) else getString(R.string.vp_inactive)
             view.findViewById<TextView>(R.id.detail_hostname).text = m.hostname
@@ -54,7 +56,7 @@ class DetailFragment : Fragment() {
             view.findViewById<TextView>(R.id.detail_swap_used).text = MetricsParser.formatKB(m.swapUsedKB)
             diskAdapter.update(m.disks, vm.limits.value)
             svcAdapter.update(m.services)
-        }
+        } }
     }
 
     companion object {

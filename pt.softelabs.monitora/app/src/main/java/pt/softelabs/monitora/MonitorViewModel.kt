@@ -102,7 +102,7 @@ class MonitorViewModel(app: Application) : AndroidViewModel(app) {
         val commands = buildCommands(server)
         val result = ssh.execute(server.host, server.port, server.user, password, commands)
         if (result.error.isNotEmpty() && result.output.isEmpty()) {
-            _metrics.value = _metrics.value + (server.id to _metrics.value[server.id]?.copy(online = false) ?: Metrics(online = false))
+            _metrics.value = _metrics.value + (server.id to (_metrics.value[server.id]?.copy(online = false) ?: Metrics(online = false)))
             return
         }
         val m = parseMetrics(result.output, server, result.error)
@@ -159,7 +159,7 @@ class MonitorViewModel(app: Application) : AndroidViewModel(app) {
 
         // Parse by known patterns
         val osLines = lines.filter { it.startsWith("PRETTY_NAME") || it.startsWith("NAME=") }
-        distro = osLines.firstOrNull()?.substringAfter("=", "")?.trim("'\" ") ?: ""
+        distro = osLines.firstOrNull()?.substringAfter("=", "")?.trim('\'', '"', ' ') ?: ""
 
         val kernelLine = lines.firstOrNull { it.matches(Regex("^\\d+\\.\\d+")) }
         kernel = kernelLine ?: ""
@@ -188,14 +188,14 @@ class MonitorViewModel(app: Application) : AndroidViewModel(app) {
 
         val memStart = lines.indexOfFirst { it.startsWith("MemTotal") }
         if (memStart >= 0) {
-            val memEnd = lines.indexOfFirst { idx -> idx > memStart && !lines[idx].startsWith("Mem") && !lines[idx].startsWith("Swap") } 
+            val memEnd = (lines.indices.firstOrNull { idx -> idx > memStart && !lines[idx].startsWith("Mem") && !lines[idx].startsWith("Swap") } ?: -1) 
             val memBlock = if (memEnd > memStart) lines.subList(memStart, memEnd) else lines.subList(memStart, minOf(memStart + 20, lines.size))
             meminfo = memBlock.joinToString("\n")
         }
 
         val dfStart = lines.indexOfFirst { it.startsWith("Filesystem") }
         if (dfStart >= 0) {
-            val dfEnd = lines.indexOfFirst { idx -> idx > dfStart && !lines[idx].matches(Regex("^[a-z/]+\\s+\\d+")) }
+            val dfEnd = (lines.indices.firstOrNull { idx -> idx > dfStart && !lines[idx].matches(Regex("^[a-z/]+\\s+\\d+")) } ?: -1)
             val dfBlock = if (dfEnd > dfStart) lines.subList(dfStart, dfEnd) else lines.subList(dfStart, minOf(dfStart + 20, lines.size))
             dfText = dfBlock.joinToString("\n")
         }

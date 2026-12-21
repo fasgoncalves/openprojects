@@ -7,7 +7,6 @@ import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.Toast
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
@@ -17,10 +16,12 @@ import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.*
 import java.util.UUID
+import androidx.lifecycle.lifecycleScope
+import androidx.fragment.app.activityViewModels
 
 class ServersFragment : Fragment() {
 
-    private val vm: MonitorViewModel by viewModels()
+    private val vm: MonitorViewModel by activityViewModels()
     private lateinit var adapter: ServerListAdapter
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, saved: Bundle?): View {
@@ -42,9 +43,9 @@ class ServersFragment : Fragment() {
             showEditDialog(null)
         }
 
-        vm.servers.observe(viewLifecycleOwner) { list ->
+        viewLifecycleOwner.lifecycleScope.launch { vm.servers.collect { list ->
             adapter.update(list)
-        }
+        } }
     }
 
     private fun showEditDialog(existing: ServerConfig?) {
