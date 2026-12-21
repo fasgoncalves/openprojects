@@ -46,6 +46,7 @@ class HojeFragment : Fragment() {
 }
 
 class MedsFragment : Fragment() {
+    private lateinit var adapter: MedAdapter
     private val vm: AppViewModel by activityViewModels()
     private var showArquivados = false
 
@@ -57,7 +58,7 @@ class MedsFragment : Fragment() {
         val rv = view.findViewById<RecyclerView>(R.id.rv_meds)
         val txtVazio = view.findViewById<android.widget.TextView>(R.id.txt_vazio)
 
-        val adapter = MedAdapter(
+        adapter = MedAdapter(
             onEdit = { m -> (activity as? MainActivity)?.showMedDialog(m) },
             onArchive = { m -> viewLifecycleOwner.lifecycleScope.launch { vm.setAtivo(m.id, !m.ativo) } }
         )
@@ -100,6 +101,7 @@ class MedsFragment : Fragment() {
 }
 
 class HistFragment : Fragment() {
+    private lateinit var adapter: HistAdapter
     private val vm: AppViewModel by activityViewModels()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, s: Bundle?): View =
@@ -111,7 +113,7 @@ class HistFragment : Fragment() {
         val spinnerMed = view.findViewById<com.google.android.material.textfield.MaterialAutoCompleteTextView>(R.id.spinner_medicamento)
         val spinnerPer = view.findViewById<com.google.android.material.textfield.MaterialAutoCompleteTextView>(R.id.spinner_periodo)
 
-        val adapter = HistAdapter()
+        adapter = HistAdapter()
         rv.layoutManager = LinearLayoutManager(requireContext())
         rv.adapter = adapter
 
