@@ -1,0 +1,9 @@
+Verificação de Medicacao 1.0.8 · 2026-12-21 23:04 UTC
+
+[OK] Integridade: ficheiros iguais aos do certificado
+[OK] Compilação: assembleDebug
+[OK] Lint: 0 errors, 83 warnings
+[INFO] Testes unitários: o projeto não tem testes
+[INFO] APK debug SHA-256: 636a965feb8644a9c273356e39c8a547e9a30a5632dad8454f6ef61af62d2e71
+
+RESULTADO: APROVADO
