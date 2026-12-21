@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_gravar">Gravar</string>
+    <string name="gravar">Gravar</string>
+    <string name="parar">Parar</string>
+    <string name="a_gravar">00:00</string>
+    <string name="ao_vivo">Transcrição em direto (on-device)</string>
+    <string name="gravar_desc">Grava num toque. A transcrição acontece em segundo plano, no próprio dispositivo, com marcas de tempo por segmento.</string>
+    <string name="sem_transcricao">Não foi possível transcrever. Verifica o microfone e o reconhecimento de voz.</string>
+    <string name="perm_audio">É necessária a permissão do microfone para gravar.</string>
+    <string name="gravacao_guardada">Gravação guardada e indexada</string>
+    <string name="pergunta_rag_hint">Pergunta em linguagem natural…</string>
+    <string name="pergunta_obrigatoria">Escreve uma pergunta</string>
+    <string name="sem_resultados">Sem resultados nas tuas notas</string>
+    <string name="sem_audio">Áudio original não disponível</string>
+    <string name="a_tocar">A reproduzir o áudio neste ponto</string>
+    <string name="guardado">Guardado</string>
+</resources>

@@ -1,6 +1,6 @@
-# Certificado do código · Medicacao 1.0.6
+# Certificado do código · Medicacao 1.0.7
 
-Gerado pelo VoltaireAI 1.14.0 em 2026-12-21 22:45 UTC.
+Gerado pelo VoltaireAI 1.14.1 em 2026-12-21 23:02 UTC.
 
 | | |
 |---|---|
@@ -8,7 +8,7 @@ Gerado pelo VoltaireAI 1.14.0 em 2026-12-21 22:45 UTC.
 | Linguagem | Kotlin |
 | Design | Material You |
 | Modelo | glm-5.3 |
-| Ficheiros do modelo | 20 (74 569 caracteres) |
+| Ficheiros do modelo | 25 (69 819 caracteres) |
 | Internet | sim |
 
 ## Pedidos e versões
@@ -19,101 +19,102 @@ Gerado pelo VoltaireAI 1.14.0 em 2026-12-21 22:45 UTC.
 - **v4** · 2026-12-21 22:43 UTC: Correção automática do build (2): Corrigi os erros de compilação com alterações mínimas: em Fragments.kt o sortedByDescending recebe agora um valor não nulo (evita a inferência falhada); em MainActivity.kt o filtro de tomas passa a usar nomeMedicamento (Toma não tem medId), as chamadas suspend (marc
 - **v5** · 2026-12-21 22:43 UTC: Correção automática do build (3): Corrigi os erros de compilação: no histórico, a ordenação misturava tipos não comparáveis ( resolvido convertendo a chave de ordenação para String ) e, no diálogo do medicamento, o construtor de Horario exigia os parâmetros nome e um Long, passando agora os argument
 - **v6** · 2026-12-21 22:44 UTC: Correção automática do build (4): Corrigidos os erros de compilação em MainActivity.kt: o construtor de Horario não tem parâmetro 'nome' (removido) e Medicamento recebe o id (Long) como primeiro parâmetro, pelo que passámos a usar o parâmetro nomeado 'nome = nome'.
+- **v7** · 2026-12-21 23:02 UTC: Implementei a app como um arquivo pessoal de notas conversacional (RAG on-device) dentro do pacote e tema fixos: captura rápida de notas num toque (FAB), segmentação automática em chunks (~512 caracteres com overlap), indexação semântica local com embeddings de hashing normalizados + similaridade de
 
 ## Arquitetura
 
 **Atividades**
 
-- `java/pt/softelabs/medicacao/MainActivity.kt` · 271 linhas · MainActivity
+- `java/pt/softelabs/medicacao/MainActivity.kt` · 131 linhas · MainActivity
 
 **Fragmentos**
 
-- `java/pt/softelabs/medicacao/Fragments.kt` · 191 linhas · HojeFragment, MedsFragment, HistFragment, DefFragment
+- `java/pt/softelabs/medicacao/Fragments.kt` · 138 linhas · NotasFragment, PerguntarFragment, DefFragment
+- `java/pt/softelabs/medicacao/GravarFragment.kt` · 125 linhas · GravarFragment
+- `java/pt/softelabs/medicacao/PerguntaRagFragment.kt` · 81 linhas · PerguntaRagFragment
 
 **ViewModels**
 
-- `java/pt/softelabs/medicacao/ViewModel.kt` · 129 linhas · AppViewModel
+- `java/pt/softelabs/medicacao/ViewModel.kt` · 124 linhas · AppViewModel
 
 **Listas (adapters)**
 
-- `java/pt/softelabs/medicacao/Adapters.kt` · 118 linhas · HojeAdapter, VH, MedAdapter, HistAdapter
+- `java/pt/softelabs/medicacao/Adapters.kt` · 68 linhas · DataFmt, NotaAdapter, VH, ResultadoAdapter
+- `java/pt/softelabs/medicacao/Rag.kt` · 47 linhas · Resposta, RagAdapter, Diff, VH
 
 **Dados (Room)**
 
-- `java/pt/softelabs/medicacao/Database.kt` · 76 linhas · MedicamentoDao, TomaDao, AppDatabase
-- `java/pt/softelabs/medicacao/Models.kt` · 58 linhas · Medicamento, Horario, Toma, Converters, EstadoToma
+- `java/pt/softelabs/medicacao/Database.kt` · 65 linhas · NotaDao, ChunkDao, AppDatabase
+- `java/pt/softelabs/medicacao/Models.kt` · 27 linhas · Nota, Chunk, Resultado
 
-**Tarefas e alertas**
+**Lógica e utilitários**
 
-- `java/pt/softelabs/medicacao/Notifications.kt` · 94 linhas · NotifWorker
+- `java/pt/softelabs/medicacao/Audio.kt` · 140 linhas · Segmento, AudioRecorder, AudioPlayer
+- `java/pt/softelabs/medicacao/Embedding.kt` · 51 linhas · Embedding
 
 **Ecrãs (layouts)**
 
 - `res/layout/activity_main.xml` · 48 linhas
-- `res/layout/dialog_medicamento.xml` · 88 linhas
-- `res/layout/fragment_definicoes.xml` · 126 linhas
-- `res/layout/fragment_historico.xml` · 64 linhas
-- `res/layout/fragment_hoje.xml` · 49 linhas
-- `res/layout/fragment_medicamentos.xml` · 39 linhas
-- `res/layout/item_historico.xml` · 61 linhas
-- `res/layout/item_hoje.xml` · 85 linhas
-- `res/layout/item_horario.xml` · 130 linhas
-- `res/layout/item_medicamento.xml` · 58 linhas
+- `res/layout/dialog_nota.xml` · 42 linhas
+- `res/layout/fragment_definicoes.xml` · 127 linhas
+- `res/layout/fragment_gravar.xml` · 76 linhas
+- `res/layout/fragment_notas.xml` · 30 linhas
+- `res/layout/fragment_pergunta_rag.xml` · 79 linhas
+- `res/layout/fragment_perguntar.xml` · 59 linhas
+- `res/layout/item_nota.xml` · 41 linhas
+- `res/layout/item_resultado.xml` · 56 linhas
+- `res/layout/item_resultado_rag.xml` · 42 linhas
 
 **Recursos**
 
 - `res/values/colors.xml` · 8 linhas
-- `res/values/strings.xml` · 66 linhas
+- `res/values/strings.xml` · 80 linhas
+- `res/values/strings_audio.xml` · 18 linhas
 - `res/values/themes.xml` · 17 linhas
 
-Bibliotecas detetadas no código: `core-ktx`, `appcompat`, `material`, `recyclerview`, `constraintlayout`, `activity-ktx`, `fragment-ktx`, `lifecycle-runtime-ktx`, `lifecycle-viewmodel-ktx`, `lifecycle-livedata-ktx`, `kotlinx-coroutines-android`, `work-runtime-ktx`, `room-runtime`, `room-ktx` (Room com KSP).
+Bibliotecas detetadas no código: `core-ktx`, `appcompat`, `material`, `recyclerview`, `constraintlayout`, `activity-ktx`, `fragment-ktx`, `lifecycle-runtime-ktx`, `lifecycle-viewmodel-ktx`, `lifecycle-livedata-ktx`, `kotlinx-coroutines-android`, `room-runtime`, `room-ktx` (Room com KSP).
 
 ## Verificações estáticas (antes do Gradle)
 
 - ✓ Delimitadores equilibrados em todos os ficheiros (nenhum ficheiro cortado).
 - ✓ Todos os tipos usados estão declarados no projeto ou importados.
 - ✓ Regras do Room: entidades com @Entity e @PrimaryKey, tabelas e colunas das queries existentes.
-- Correções automáticas aplicadas na exportação (estilos, atributos de tema, recursos duplicados, Room…): `item_hoje.xml`, `item_medicamento.xml`, `dialog_medicamento.xml`, `item_horario.xml`, `Models.kt`, `Fragments.kt`, `MainActivity.kt`.
+- Correções automáticas aplicadas na exportação (estilos, atributos de tema, recursos duplicados, Room…): `fragment_pergunta_rag.xml`.
 
 ## Compilação e lint no servidor
 
-```
-Verificação de Medicacao 1.0.6 · 2026-12-21 22:44 UTC
-
-[OK] Integridade: ficheiros iguais aos do certificado
-[OK] Compilação: assembleDebug
-[OK] Lint: 0 errors, 66 warnings
-[INFO] Testes unitários: o projeto não tem testes
-[INFO] APK debug SHA-256: 04c8c254b95218ffe93b5e2d746a857150a0b2cebbe42edffa3279a95c3905ca
-
-RESULTADO: APROVADO
-```
+Ainda não verificado. No servidor de build, corre `bash verificar.sh`: confirma a integridade, compila (`assembleDebug`), corre o lint e os testes unitários e escreve o resultado em `verificacao.txt`. Na VoltaireAI, ⋮ → Compilar no servidor faz isto sozinho.
 
 ## Integridade
 
 Somas SHA-256 de todos os ficheiros em `.voltaire/sha256.txt` (confirma com `sha256sum -c .voltaire/sha256.txt`).
 
-Impressão digital do projeto: `a724ea0aaa50e766a31007b28ec03e12e1c3adbd92e0524ae44627d0d500a167`
+Impressão digital do projeto: `3f110cea0295eff51cbf362c56353c53f6c24a2e9e179f60c3fbaf8d3c9f7d52`
 
 | Ficheiro do modelo | SHA-256 |
 |---|---|
-| `java/pt/softelabs/medicacao/Adapters.kt` | `4a4418cbc7b8b9c6…` |
-| `java/pt/softelabs/medicacao/Database.kt` | `cc56aa9710cab1ea…` |
-| `java/pt/softelabs/medicacao/Fragments.kt` | `8de2faa2737ccc8c…` |
-| `java/pt/softelabs/medicacao/MainActivity.kt` | `db50ce0fdc7b1d81…` |
-| `java/pt/softelabs/medicacao/Models.kt` | `c752f552c37aeb96…` |
-| `java/pt/softelabs/medicacao/Notifications.kt` | `e2ad9f65da3367a9…` |
-| `java/pt/softelabs/medicacao/ViewModel.kt` | `cc61a3b6d141be2b…` |
-| `res/layout/activity_main.xml` | `49af4f0f908dc52f…` |
-| `res/layout/dialog_medicamento.xml` | `b47743b6681132bf…` |
-| `res/layout/fragment_definicoes.xml` | `d2ab1e656768ba78…` |
-| `res/layout/fragment_historico.xml` | `63cdd95878de21cf…` |
-| `res/layout/fragment_hoje.xml` | `c7f6468090bcecf0…` |
-| `res/layout/fragment_medicamentos.xml` | `4f8e71eea26ad781…` |
-| `res/layout/item_historico.xml` | `2870f57676c673d5…` |
-| `res/layout/item_hoje.xml` | `fa7602d88502359c…` |
-| `res/layout/item_horario.xml` | `a1fe2a3bfd6a52b5…` |
-| `res/layout/item_medicamento.xml` | `b906407c8e5b8fa6…` |
+| `java/pt/softelabs/medicacao/Adapters.kt` | `6e33542f7789cfcf…` |
+| `java/pt/softelabs/medicacao/Audio.kt` | `84cc45b080fee109…` |
+| `java/pt/softelabs/medicacao/Database.kt` | `18ea4c55a37e07bc…` |
+| `java/pt/softelabs/medicacao/Embedding.kt` | `6e19b891f5834bb5…` |
+| `java/pt/softelabs/medicacao/Fragments.kt` | `6c38dac3b667d6b9…` |
+| `java/pt/softelabs/medicacao/GravarFragment.kt` | `bf34d6fefbe24bf3…` |
+| `java/pt/softelabs/medicacao/MainActivity.kt` | `a6f1eb6f5431d146…` |
+| `java/pt/softelabs/medicacao/Models.kt` | `734d63935db4df70…` |
+| `java/pt/softelabs/medicacao/PerguntaRagFragment.kt` | `04c61dee283a188e…` |
+| `java/pt/softelabs/medicacao/Rag.kt` | `13b3921994bfde24…` |
+| `java/pt/softelabs/medicacao/ViewModel.kt` | `cdf353f2d5979554…` |
+| `res/layout/activity_main.xml` | `836704f6d1b58771…` |
+| `res/layout/dialog_nota.xml` | `f20113e68b7cfec8…` |
+| `res/layout/fragment_definicoes.xml` | `514fb6fac5b2399e…` |
+| `res/layout/fragment_gravar.xml` | `d5afb44f19c3195b…` |
+| `res/layout/fragment_notas.xml` | `1152d491428323f7…` |
+| `res/layout/fragment_pergunta_rag.xml` | `abb51bf0dd677302…` |
+| `res/layout/fragment_perguntar.xml` | `3eb7776b9ebc7e84…` |
+| `res/layout/item_nota.xml` | `c85f86af0b2a1542…` |
+| `res/layout/item_resultado.xml` | `bd0d6e6ebb6cb3ce…` |
+| `res/layout/item_resultado_rag.xml` | `20051a52d427a5d3…` |
 | `res/values/colors.xml` | `b214ae351539501f…` |
-| `res/values/strings.xml` | `319ba22fc319c6e7…` |
+| `res/values/strings.xml` | `27e7079a4ac200fb…` |
+| `res/values/strings_audio.xml` | `313dad76422cf007…` |
 | `res/values/themes.xml` | `827af686c74f119a…` |

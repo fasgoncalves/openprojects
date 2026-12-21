@@ -30,7 +30,7 @@
     <string name="personalizado">Personalizado</string>
     <string name="salvar">Guardar</string>
     <string name="cancelar">Cancelar</string>
-    <string name="confirmar_apagar">Apagar este medicamento?</string>
+    <string name="confirmar_apagar">Apagar esta nota?</string>
     <string name="msg_apagar">Esta ação não pode ser desfeita.</string>
     <string name="filtro_medicamento">Medicamento</string>
     <string name="todos_meds">Todos</string>
@@ -63,4 +63,18 @@
     <string name="selecionar">Selecionar</string>
     <string name="fechar">Fechar</string>
     <string name="sem_dados">Sem dados para exportar</string>
+    <string name="tab_notas">Notas</string>
+    <string name="tab_perguntar">Perguntar</string>
+    <string name="nova_nota">Nova nota</string>
+    <string name="titulo">Título</string>
+    <string name="texto">Texto / transcrição</string>
+    <string name="vazio_notas">Sem notas. Captura a primeira com o botão.</string>
+    <string name="vazio_resultados">Sem resultados para esta pergunta</string>
+    <string name="pergunta_hint">Pergunta em linguagem natural…</string>
+    <string name="perguntar">Perguntar</string>
+    <string name="titulo_obrigatorio">Título obrigatório</string>
+    <string name="texto_obrigatorio">Texto obrigatório</string>
+    <string name="relevancia">Relevância: %1$d%%</string>
+    <string name="estatisticas">Estatísticas</string>
+    <string name="pesquisa_hibrida">Pesquisa híbrida: semântica + palavras-chave, 100% no dispositivo.</string>
 </resources>

@@ -1,66 +1,55 @@
 package pt.softelabs.medicacao
 
+import androidx.room.Dao
 import androidx.room.Database
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import androidx.room.Dao
-import androidx.room.Query
-import androidx.room.Insert
 import androidx.room.Update
-import androidx.room.Delete
-import androidx.room.TypeConverters
 import kotlinx.coroutines.flow.Flow
 
 @Dao
-interface MedicamentoDao {
-    @Query("SELECT * FROM medicamentos WHERE ativo = 1 ORDER BY nome")
-    fun getAtivos(): Flow<List<Medicamento>>
+interface NotaDao {
+    @Query("SELECT * FROM notas ORDER BY criadoEm DESC")
+    fun todos(): Flow<List<Nota>>
 
-    @Query("SELECT * FROM medicamentos WHERE ativo = 0 ORDER BY nome")
-    fun getArquivados(): Flow<List<Medicamento>>
-
-    @Query("SELECT * FROM medicamentos WHERE id = :id")
-    suspend fun getById(id: Long): Medicamento?
+    @Query("SELECT * FROM notas WHERE id = :id")
+    suspend fun porId(id: Long): Nota?
 
     @Insert
-    suspend fun insert(m: Medicamento): Long
+    suspend fun inserir(n: Nota): Long
 
     @Update
-    suspend fun update(m: Medicamento)
+    suspend fun atualizar(n: Nota)
 
     @Delete
-    suspend fun delete(m: Medicamento)
+    suspend fun apagar(n: Nota)
 
-    @Query("UPDATE medicamentos SET ativo = :ativo WHERE id = :id")
-    suspend fun setAtivo(id: Long, ativo: Boolean)
+    @Query("SELECT COUNT(*) FROM notas")
+    suspend fun contar(): Int
 }
 
 @Dao
-interface TomaDao {
-    @Query("SELECT * FROM tomas WHERE data >= :desde ORDER BY data DESC, horaPrevista")
-    fun getDesde(desde: Long): Flow<List<Toma>>
-
-    @Query("SELECT * FROM tomas WHERE data >= :desde AND medicamentoId = :medId ORDER BY data DESC, horaPrevista")
-    fun getDesdeMed(desde: Long, medId: Long): Flow<List<Toma>>
-
+interface ChunkDao {
     @Insert
-    suspend fun insert(t: Toma): Long
+    suspend fun inserirTodos(cs: List<Chunk>)
 
-    @Update
-    suspend fun update(t: Toma)
+    @Query("SELECT * FROM chunks")
+    suspend fun todos(): List<Chunk>
 
-    @Query("SELECT * FROM tomas WHERE data = :data ORDER BY horaPrevista")
-    suspend fun getDia(data: Long): List<Toma>
+    @Query("DELETE FROM chunks WHERE notaId = :notaId")
+    suspend fun apagarPorNota(notaId: Long)
 
-    @Query("SELECT * FROM tomas WHERE data = :data AND medicamentoId = :medId AND horaPrevista = :hora")
-    suspend fun getToma(data: Long, medId: Long, hora: String): Toma?
+    @Query("SELECT COUNT(*) FROM chunks")
+    suspend fun contar(): Int
 }
 
-@Database(entities = [Medicamento::class, Toma::class], version = 1, exportSchema = false)
-@TypeConverters(Converters::class)
+@Database(entities = [Nota::class, Chunk::class], version = 1, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
-    abstract fun medDao(): MedicamentoDao
-    abstract fun tomaDao(): TomaDao
+    abstract fun notaDao(): NotaDao
+    abstract fun chunkDao(): ChunkDao
 
     companion object {
         @Volatile private var INSTANCE: AppDatabase? = null
