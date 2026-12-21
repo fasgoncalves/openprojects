@@ -11,6 +11,7 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
@@ -22,7 +23,7 @@ import java.util.Date
 import java.util.Locale
 
 class GravarFragment : Fragment() {
-    private val vm: AppViewModel by androidx.fragment.app.activityViewModels()
+    private val vm: AppViewModel by activityViewModels()
     private var recorder: AudioRecorder? = null
     private var tempFile: File? = null
     private lateinit var btnGravar: MaterialButton

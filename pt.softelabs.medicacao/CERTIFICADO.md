@@ -1,6 +1,6 @@
-# Certificado do código · Medicacao 1.0.7
+# Certificado do código · Medicacao 1.0.8
 
-Gerado pelo VoltaireAI 1.14.1 em 2026-12-21 23:02 UTC.
+Gerado pelo VoltaireAI 1.14.1 em 2026-12-21 23:03 UTC.
 
 | | |
 |---|---|
@@ -8,7 +8,7 @@ Gerado pelo VoltaireAI 1.14.1 em 2026-12-21 23:02 UTC.
 | Linguagem | Kotlin |
 | Design | Material You |
 | Modelo | glm-5.3 |
-| Ficheiros do modelo | 25 (69 819 caracteres) |
+| Ficheiros do modelo | 25 (69 871 caracteres) |
 | Internet | sim |
 
 ## Pedidos e versões
@@ -20,6 +20,7 @@ Gerado pelo VoltaireAI 1.14.1 em 2026-12-21 23:02 UTC.
 - **v5** · 2026-12-21 22:43 UTC: Correção automática do build (3): Corrigi os erros de compilação: no histórico, a ordenação misturava tipos não comparáveis ( resolvido convertendo a chave de ordenação para String ) e, no diálogo do medicamento, o construtor de Horario exigia os parâmetros nome e um Long, passando agora os argument
 - **v6** · 2026-12-21 22:44 UTC: Correção automática do build (4): Corrigidos os erros de compilação em MainActivity.kt: o construtor de Horario não tem parâmetro 'nome' (removido) e Medicamento recebe o id (Long) como primeiro parâmetro, pelo que passámos a usar o parâmetro nomeado 'nome = nome'.
 - **v7** · 2026-12-21 23:02 UTC: Implementei a app como um arquivo pessoal de notas conversacional (RAG on-device) dentro do pacote e tema fixos: captura rápida de notas num toque (FAB), segmentação automática em chunks (~512 caracteres com overlap), indexação semântica local com embeddings de hashing normalizados + similaridade de
+- **v8** · 2026-12-21 23:03 UTC: Correção automática do build (1): Corrigi os erros de compilação: a referência 'activityViewModels' não era resolvida porque faltava o import do delegado do Fragment KTX. Adicionei 'androidx.fragment.app.activityViewModels' em ambos os ficheiros e passei a usá-lo por import em vez da referência qual
 
 ## Arquitetura
 
@@ -30,8 +31,8 @@ Gerado pelo VoltaireAI 1.14.1 em 2026-12-21 23:02 UTC.
 **Fragmentos**
 
 - `java/pt/softelabs/medicacao/Fragments.kt` · 138 linhas · NotasFragment, PerguntarFragment, DefFragment
-- `java/pt/softelabs/medicacao/GravarFragment.kt` · 125 linhas · GravarFragment
-- `java/pt/softelabs/medicacao/PerguntaRagFragment.kt` · 81 linhas · PerguntaRagFragment
+- `java/pt/softelabs/medicacao/GravarFragment.kt` · 126 linhas · GravarFragment
+- `java/pt/softelabs/medicacao/PerguntaRagFragment.kt` · 82 linhas · PerguntaRagFragment
 
 **ViewModels**
 
@@ -89,7 +90,7 @@ Ainda não verificado. No servidor de build, corre `bash verificar.sh`: confirma
 
 Somas SHA-256 de todos os ficheiros em `.voltaire/sha256.txt` (confirma com `sha256sum -c .voltaire/sha256.txt`).
 
-Impressão digital do projeto: `3f110cea0295eff51cbf362c56353c53f6c24a2e9e179f60c3fbaf8d3c9f7d52`
+Impressão digital do projeto: `95e8ebd0e689b6c8d0aec6c7bb08db3927476d4d77cb9d0d99ce05ededaeb45b`
 
 | Ficheiro do modelo | SHA-256 |
 |---|---|
@@ -98,10 +99,10 @@ Impressão digital do projeto: `3f110cea0295eff51cbf362c56353c53f6c24a2e9e179f60
 | `java/pt/softelabs/medicacao/Database.kt` | `18ea4c55a37e07bc…` |
 | `java/pt/softelabs/medicacao/Embedding.kt` | `6e19b891f5834bb5…` |
 | `java/pt/softelabs/medicacao/Fragments.kt` | `6c38dac3b667d6b9…` |
-| `java/pt/softelabs/medicacao/GravarFragment.kt` | `bf34d6fefbe24bf3…` |
+| `java/pt/softelabs/medicacao/GravarFragment.kt` | `640667181e021abe…` |
 | `java/pt/softelabs/medicacao/MainActivity.kt` | `a6f1eb6f5431d146…` |
 | `java/pt/softelabs/medicacao/Models.kt` | `734d63935db4df70…` |
-| `java/pt/softelabs/medicacao/PerguntaRagFragment.kt` | `04c61dee283a188e…` |
+| `java/pt/softelabs/medicacao/PerguntaRagFragment.kt` | `1ddee76cce829f7c…` |
 | `java/pt/softelabs/medicacao/Rag.kt` | `13b3921994bfde24…` |
 | `java/pt/softelabs/medicacao/ViewModel.kt` | `cdf353f2d5979554…` |
 | `res/layout/activity_main.xml` | `836704f6d1b58771…` |

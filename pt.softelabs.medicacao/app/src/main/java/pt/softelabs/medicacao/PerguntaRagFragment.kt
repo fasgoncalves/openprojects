@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
@@ -16,7 +17,7 @@ import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.launch
 
 class PerguntaRagFragment : Fragment() {
-    private val vm: AppViewModel by androidx.fragment.app.activityViewModels()
+    private val vm: AppViewModel by activityViewModels()
     private val player = AudioPlayer()
     private lateinit var til: TextInputLayout
     private lateinit var et: TextInputEditText
