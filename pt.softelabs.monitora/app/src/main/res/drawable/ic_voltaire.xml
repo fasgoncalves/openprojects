@@ -1,6 +1,7 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="96dp"
-    android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
-    <path android:fillColor="#102D39" android:pathData="M0,0h96v96h-96z"/>
-    <path android:fillColor="#5CF1BD" android:pathData="M18,24h14l16,36l16,-36h14l-25,53h-10z"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M40,24h16l-8,20z"/>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
+    <path android:fillColor="#AD1457" android:pathData="M20,0h56a20,20 0,0 1,20 20v56a20,20 0,0 1,-20 20h-56a20,20 0,0 1,-20 -20v-56a20,20 0,0 1,20 -20z"/>
+    <group android:translateX="18" android:translateY="18" android:scaleX="2.5" android:scaleY="2.5">
+        <path android:fillColor="#FFFFFF" android:pathData="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-6c0-.55-.45-1-1-1zM7 19c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM20 3H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16c.55 0 1-.45 1-1V4c0-.55-.45-1-1-1zM7 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+    </group>
 </vector>

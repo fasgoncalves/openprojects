@@ -5,6 +5,8 @@ import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.sync.Semaphore
 
 class MonitorViewModel(app: Application) : AndroidViewModel(app) {
@@ -15,19 +17,19 @@ class MonitorViewModel(app: Application) : AndroidViewModel(app) {
     private val ssh = SshClient()
 
     private val _servers = MutableStateFlow<List<ServerConfig>>(storage.loadServers())
-    val servers: kotlinx.coroutines.flow.StateFlow<List<ServerConfig>> = _servers
+    val servers: StateFlow<List<ServerConfig>> = _servers
 
     private val _metrics = MutableStateFlow<Map<String, Metrics>>(emptyMap())
-    val metrics: kotlinx.coroutines.flow.StateFlow<Map<String, Metrics>> = _metrics
+    val metrics: StateFlow<Map<String, Metrics>> = _metrics
 
     private val _lastUpdate = MutableStateFlow<Long>(0)
-    val lastUpdate: kotlinx.coroutines.flow.StateFlow<Long> = _lastUpdate
+    val lastUpdate: StateFlow<Long> = _lastUpdate
 
     private val _limits = MutableStateFlow<AlertLimits>(storage.loadLimits())
-    val limits: kotlinx.coroutines.flow.StateFlow<AlertLimits> = _limits
+    val limits: StateFlow<AlertLimits> = _limits
 
     private val _isMonitoring = MutableStateFlow(false)
-    val isMonitoring: kotlinx.coroutines.flow.StateFlow<Boolean> = _isMonitoring
+    val isMonitoring: StateFlow<Boolean> = _isMonitoring
 
     private val semaphore = Semaphore(2)
     private var monitorJob: Job? = null

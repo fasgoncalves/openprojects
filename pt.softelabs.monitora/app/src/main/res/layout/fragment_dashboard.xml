@@ -24,7 +24,7 @@
                 app:cardCornerRadius="12dp"
                 app:cardElevation="2dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:gravity="center">
-                    <TextView android:id="+id/dash_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="24sp" android:textStyle="bold" android:text="0" />
+                    <TextView android:id="@+id/dash_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="24sp" android:textStyle="bold" android:text="0" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vp_total" android:textSize="12sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -37,7 +37,7 @@
                 app:cardCornerRadius="12dp"
                 app:cardElevation="2dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:gravity="center">
-                    <TextView android:id="+id/dash_online" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="24sp" android:textStyle="bold" android:text="0" android:textColor="@color/vp_green" />
+                    <TextView android:id="@+id/dash_online" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="24sp" android:textStyle="bold" android:text="0" android:textColor="@color/vp_green" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vp_online" android:textSize="12sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -50,7 +50,7 @@
                 app:cardCornerRadius="12dp"
                 app:cardElevation="2dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:gravity="center">
-                    <TextView android:id="+id/dash_offline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="24sp" android:textStyle="bold" android:text="0" android:textColor="@color/vp_red" />
+                    <TextView android:id="@+id/dash_offline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="24sp" android:textStyle="bold" android:text="0" android:textColor="@color/vp_red" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vp_offline" android:textSize="12sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -62,14 +62,14 @@
                 app:cardCornerRadius="12dp"
                 app:cardElevation="2dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:gravity="center">
-                    <TextView android:id="+id/dash_failed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="24sp" android:textStyle="bold" android:text="0" android:textColor="@color/vp_yellow" />
+                    <TextView android:id="@+id/dash_failed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="24sp" android:textStyle="bold" android:text="0" android:textColor="@color/vp_yellow" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vp_failed" android:textSize="12sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
 
         <TextView
-            android:id="+id/dash_last_update"
+            android:id="@+id/dash_last_update"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
@@ -77,7 +77,7 @@
             android:textColor="?android:attr/textColorSecondary" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="+id/dash_refresh"
+            android:id="@+id/dash_refresh"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -85,7 +85,7 @@
             style="Widget.MaterialComponents.Button.OutlinedButton" />
 
         <androidx.recyclerview.widget.RecyclerView
-            android:id="+id/dash_list"
+            android:id="@+id/dash_list"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp" />

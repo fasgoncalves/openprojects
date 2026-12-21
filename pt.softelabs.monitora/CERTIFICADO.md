@@ -1,6 +1,6 @@
-# Certificado do código · Monitora 1.0.5
+# Certificado do código · Monitora 1.0.6
 
-Gerado pelo VoltaireAI 1.9.1 em 2026-12-21 03:14 UTC.
+Gerado pelo VoltaireAI 1.9.7 em 2026-12-21 11:12 UTC.
 
 | | |
 |---|---|
@@ -8,7 +8,7 @@ Gerado pelo VoltaireAI 1.9.1 em 2026-12-21 03:14 UTC.
 | Linguagem | Kotlin |
 | Design | Material 2 |
 | Modelo | qwen3.8:27b-q4_K_M |
-| Ficheiros do modelo | 23 (96 667 caracteres) |
+| Ficheiros do modelo | 23 (96 719 caracteres) |
 | Internet | sim |
 
 ## Pedidos e versões
@@ -18,6 +18,7 @@ Gerado pelo VoltaireAI 1.9.1 em 2026-12-21 03:14 UTC.
 - **v3** · 2026-12-21 02:41 UTC: Correção automática do build (1): Corrigi o erro de compilação do XML: a linha 67 usava o prefixo app: sem declarar o namespace app no elemento raiz. Adicionei xmlns:app ao ScrollView (mínima alteração).
 - **v4** · 2026-12-21 02:58 UTC: Correção automática do build (2): Corrigi o erro de compilação do XML em fragment_detail.xml: a raiz ScrollView não declarava o namespace app, pelo que os atributos app:cardCornerRadius e app:cardElevation falhavam. Adicionei xmlns:app à raiz (mínima alteração, sem tocar em outros ficheiros).
 - **v5** · 2026-12-21 03:14 UTC: Correção automática do build (3): Corrigi o erro de compilação do XML: o atributo app:cardCornerRadius e app:cardElevation usavam o namespace app sem o declarar na raiz do fragment_settings.xml. Adicionei xmlns:app ao ScrollView (mínima alteração, sem tocar em outros ficheiros).
+- **v6** · 2026-12-21 11:12 UTC: Correção automática do build (1): 60 erro(s)
 
 ## Arquitetura
 
@@ -34,7 +35,7 @@ Gerado pelo VoltaireAI 1.9.1 em 2026-12-21 03:14 UTC.
 
 **ViewModels**
 
-- `java/pt/softelabs/monitora/MonitorViewModel.kt` · 273 linhas · MonitorViewModel
+- `java/pt/softelabs/monitora/MonitorViewModel.kt` · 275 linhas · MonitorViewModel
 
 **Lógica e utilitários**
 
@@ -69,7 +70,7 @@ Bibliotecas detetadas no código: `core-ktx`, `appcompat`, `material`, `recycler
 - ✓ Delimitadores equilibrados em todos os ficheiros (nenhum ficheiro cortado).
 - ✓ Todos os tipos usados estão declarados no projeto ou importados.
 - ✓ Regras do Room: entidades com @Entity e @PrimaryKey, tabelas e colunas das queries existentes.
-- ✓ Nenhuma correção automática foi necessária na exportação.
+- Correções automáticas aplicadas na exportação (estilos, atributos de tema, recursos duplicados, Room…): `activity_main.xml`, `bottom_nav_menu.xml`, `fragment_dashboard.xml`, `item_server_card.xml`, `fragment_servers.xml`, `dialog_server_edit.xml`, `fragment_detail.xml`, `item_disk.xml`, `item_service.xml`, `fragment_settings.xml`.
 
 ## Compilação e lint no servidor
 
@@ -79,7 +80,7 @@ Ainda não verificado. No servidor de build, corre `bash verificar.sh`: confirma
 
 Somas SHA-256 de todos os ficheiros em `.voltaire/sha256.txt` (confirma com `sha256sum -c .voltaire/sha256.txt`).
 
-Impressão digital do projeto: `adb196822e61f410a4eb446470a5f62b5cf47e0c9976e0ba65da49844c179d2f`
+Impressão digital do projeto: `c6c7e34435f0a3b46e05bece110e0e0c95be366161971460efa99874170b334d`
 
 | Ficheiro do modelo | SHA-256 |
 |---|---|
@@ -88,21 +89,21 @@ Impressão digital do projeto: `adb196822e61f410a4eb446470a5f62b5cf47e0c9976e0ba
 | `java/pt/softelabs/monitora/MainActivity.kt` | `036f855f6a365a5c…` |
 | `java/pt/softelabs/monitora/MetricsParser.kt` | `7b8c4f6d1b117644…` |
 | `java/pt/softelabs/monitora/Models.kt` | `6d2d1b68e2b6c326…` |
-| `java/pt/softelabs/monitora/MonitorViewModel.kt` | `72709eb5788bba5c…` |
+| `java/pt/softelabs/monitora/MonitorViewModel.kt` | `39015074d366853a…` |
 | `java/pt/softelabs/monitora/Security.kt` | `cff12b93b061e224…` |
 | `java/pt/softelabs/monitora/ServersFragment.kt` | `1be4fccbac9e7ec0…` |
 | `java/pt/softelabs/monitora/SettingsFragment.kt` | `950674ae9c204caa…` |
 | `java/pt/softelabs/monitora/SshClient.kt` | `55c0aead2df353c4…` |
 | `java/pt/softelabs/monitora/Storage.kt` | `3d50d74b241cf962…` |
-| `res/layout/activity_main.xml` | `bb9f363d4d123e35…` |
-| `res/layout/dialog_server_edit.xml` | `e4e5f13f6a586bbc…` |
-| `res/layout/fragment_dashboard.xml` | `aa418599e965e542…` |
-| `res/layout/fragment_detail.xml` | `9ee7f8b6440a0688…` |
-| `res/layout/fragment_servers.xml` | `a378d7620ac06871…` |
-| `res/layout/fragment_settings.xml` | `561569fc023162d8…` |
-| `res/layout/item_disk.xml` | `25f0dae832c568dd…` |
-| `res/layout/item_server_card.xml` | `4d912b15c8c8c7bc…` |
-| `res/layout/item_service.xml` | `f93eb974b22059b1…` |
-| `res/menu/bottom_nav_menu.xml` | `0db1004c8b1b9510…` |
+| `res/layout/activity_main.xml` | `0f905205c13c0cf1…` |
+| `res/layout/dialog_server_edit.xml` | `175b21b5a41d8640…` |
+| `res/layout/fragment_dashboard.xml` | `492795d16cd119e8…` |
+| `res/layout/fragment_detail.xml` | `c003738fa6952893…` |
+| `res/layout/fragment_servers.xml` | `dfc9ff1ed47a25e5…` |
+| `res/layout/fragment_settings.xml` | `baedc216c33c143e…` |
+| `res/layout/item_disk.xml` | `8dd4b97491dfb747…` |
+| `res/layout/item_server_card.xml` | `eee53e3a7295ce1b…` |
+| `res/layout/item_service.xml` | `937bc32859c20b5f…` |
+| `res/menu/bottom_nav_menu.xml` | `eb95231e94315c05…` |
 | `res/values/colors.xml` | `26745956ff3bc4cd…` |
 | `res/values/strings.xml` | `c759a904ccfbd9d3…` |

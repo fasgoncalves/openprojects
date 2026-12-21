@@ -11,14 +11,14 @@
         android:padding="16dp">
 
         <TextView
-            android:id="+id/detail_name"
+            android:id="@+id/detail_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="20sp"
             android:textStyle="bold" />
 
         <TextView
-            android:id="+id/detail_status"
+            android:id="@+id/detail_status"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
@@ -33,15 +33,15 @@
             app:cardElevation="2dp">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vp_hostname" android:textSize="12sp" android:textColor="?android:attr/textColorSecondary" />
-                <TextView android:id="+id/detail_hostname" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
+                <TextView android:id="@+id/detail_hostname" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/vp_distro" android:textSize="12sp" android:textColor="?android:attr/textColorSecondary" />
-                <TextView android:id="+id/detail_distro" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
+                <TextView android:id="@+id/detail_distro" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/vp_kernel" android:textSize="12sp" android:textColor="?android:attr/textColorSecondary" />
-                <TextView android:id="+id/detail_kernel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
+                <TextView android:id="@+id/detail_kernel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/vp_cpus" android:textSize="12sp" android:textColor="?android:attr/textColorSecondary" />
-                <TextView android:id="+id/detail_cpus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
+                <TextView android:id="@+id/detail_cpus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/vp_load" android:textSize="12sp" android:textColor="?android:attr/textColorSecondary" />
-                <TextView android:id="+id/detail_load" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
+                <TextView android:id="@+id/detail_load" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -53,17 +53,17 @@
             app:cardElevation="2dp">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vp_mem_total" android:textSize="12sp" android:textColor="?android:attr/textColorSecondary" />
-                <TextView android:id="+id/detail_mem_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
+                <TextView android:id="@+id/detail_mem_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/vp_mem_used" android:textSize="12sp" android:textColor="?android:attr/textColorSecondary" />
-                <TextView android:id="+id/detail_mem_used" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
+                <TextView android:id="@+id/detail_mem_used" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/vp_mem_avail" android:textSize="12sp" android:textColor="?android:attr/textColorSecondary" />
-                <TextView android:id="+id/detail_mem_avail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
+                <TextView android:id="@+id/detail_mem_avail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/vp_mem_cache" android:textSize="12sp" android:textColor="?android:attr/textColorSecondary" />
-                <TextView android:id="+id/detail_mem_cache" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
+                <TextView android:id="@+id/detail_mem_cache" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/vp_swap_total" android:textSize="12sp" android:textColor="?android:attr/textColorSecondary" />
-                <TextView android:id="+id/detail_swap_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
+                <TextView android:id="@+id/detail_swap_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/vp_swap_used" android:textSize="12sp" android:textColor="?android:attr/textColorSecondary" />
-                <TextView android:id="+id/detail_swap_used" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
+                <TextView android:id="@+id/detail_swap_used" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -76,7 +76,7 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vp_disk" android:textSize="14sp" android:textStyle="bold" />
                 <androidx.recyclerview.widget.RecyclerView
-                    android:id="+id/detail_disk_list"
+                    android:id="@+id/detail_disk_list"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp" />
@@ -92,7 +92,7 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vp_services" android:textSize="14sp" android:textStyle="bold" />
                 <androidx.recyclerview.widget.RecyclerView
-                    android:id="+id/detail_svc_list"
+                    android:id="@+id/detail_svc_list"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp" />
