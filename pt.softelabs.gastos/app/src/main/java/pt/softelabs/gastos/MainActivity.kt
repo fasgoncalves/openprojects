@@ -1,13 +1,11 @@
 package pt.softelabs.gastos
 
 import android.os.Bundle
-import android.view.View
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentFactory
 import androidx.lifecycle.lifecycleScope
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import com.google.android.material.color.DynamicColors
@@ -39,7 +37,7 @@ class MainActivity : AppCompatActivity() {
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.fabNova)) { v, insets ->
             val b = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom
-            v.translationY = b.toDouble()
+            v.translationY = b.toFloat()
             insets
         }
 

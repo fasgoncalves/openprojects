@@ -1,6 +1,6 @@
-# Certificado do código · Gastod 1.0.1
+# Certificado do código · Gastod 1.0.2
 
-Gerado pelo VoltaireAI 1.12.0 em 2026-12-21 15:07 UTC.
+Gerado pelo VoltaireAI 1.12.0 em 2026-12-21 15:30 UTC.
 
 | | |
 |---|---|
@@ -8,18 +8,19 @@ Gerado pelo VoltaireAI 1.12.0 em 2026-12-21 15:07 UTC.
 | Linguagem | Kotlin |
 | Design | Material You |
 | Modelo | qwen3.8:27b-q4_K_M |
-| Ficheiros do modelo | 16 (28 742 caracteres) |
+| Ficheiros do modelo | 16 (28 645 caracteres) |
 | Internet | sim |
 
 ## Pedidos e versões
 
 - **v1** · 2026-12-21 15:07 UTC: Criei a app Gastod em Views + Material 3 (sem Compose, que não está disponível neste ambiente). Inclui: ecrã principal com total do mês e lista de despesas (mais recentes primeiro), botão + (ExtendedFloatingActionButton) que abre o formulário de nova despesa com validação (descrição não vazia, valor
+- **v2** · 2026-12-21 15:30 UTC: Correção automática do build (1): Corrigi os dois erros de compilação: em DespesaViewModel.kt a propriedade lista era val e não podia ser reatribuída, por isso passei a expor um StateFlow gerado a partir do Flow do Room (sem reatribuição); em MainActivity.kt o ExtendedFloatingActionButton esperava F
 
 ## Arquitetura
 
 **Atividades**
 
-- `java/pt/softelabs/gastos/MainActivity.kt` · 129 linhas · MainActivity
+- `java/pt/softelabs/gastos/MainActivity.kt` · 127 linhas · MainActivity
 
 **Fragmentos**
 
@@ -71,7 +72,7 @@ Ainda não verificado. No servidor de build, corre `bash verificar.sh`: confirma
 
 Somas SHA-256 de todos os ficheiros em `.voltaire/sha256.txt` (confirma com `sha256sum -c .voltaire/sha256.txt`).
 
-Impressão digital do projeto: `a235598eb2345580cd9ddd7ea0a51bd287b4ea114c6ff66b7389a225e28c1eb4`
+Impressão digital do projeto: `6db916f4699e7f5f365365e8f34bce0c2dd5a5e4670e2bf04a43495268e04b95`
 
 | Ficheiro do modelo | SHA-256 |
 |---|---|
@@ -79,9 +80,9 @@ Impressão digital do projeto: `a235598eb2345580cd9ddd7ea0a51bd287b4ea114c6ff66b
 | `java/pt/softelabs/gastos/Despesa.kt` | `16b5a51599031a6b…` |
 | `java/pt/softelabs/gastos/DespesaAdapter.kt` | `cdcb1d9ab95f5de1…` |
 | `java/pt/softelabs/gastos/DespesaDao.kt` | `d2d5de5c1d5c2860…` |
-| `java/pt/softelabs/gastos/DespesaViewModel.kt` | `1096e3971b1c94fe…` |
+| `java/pt/softelabs/gastos/DespesaViewModel.kt` | `4b94b4759393b6fd…` |
 | `java/pt/softelabs/gastos/ListaFragment.kt` | `a981c3bcfbebd05a…` |
-| `java/pt/softelabs/gastos/MainActivity.kt` | `ece3c0cc8385c290…` |
+| `java/pt/softelabs/gastos/MainActivity.kt` | `11cba78cdfd36041…` |
 | `java/pt/softelabs/gastos/ResumoAdapter.kt` | `db8aed857e485412…` |
 | `java/pt/softelabs/gastos/ResumoFragment.kt` | `1f1d811092dcda63…` |
 | `res/layout/activity_main.xml` | `8172ac41a2dbb726…` |

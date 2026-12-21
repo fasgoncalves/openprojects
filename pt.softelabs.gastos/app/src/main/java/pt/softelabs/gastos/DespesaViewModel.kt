@@ -2,15 +2,15 @@ package pt.softelabs.gastos
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class DespesaViewModel(private val dao: DespesaDao) : ViewModel() {
-    val lista: StateFlow<List<Despesa>> = MutableStateFlow(emptyList())
+    val lista: StateFlow<List<Despesa>> = dao.todas().asStateFlow()
 
     init {
-        viewModelScope.launch { dao.todas().collect { lista.value = it } }
+        viewModelScope.launch { dao.todas().collect { } }
     }
 
     fun insere(d: Despesa) = viewModelScope.launch { dao.insere(d) }
