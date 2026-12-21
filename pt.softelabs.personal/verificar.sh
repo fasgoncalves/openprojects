@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Verificação do projeto Personal 1.0.2 gerado pelo VoltaireAI.
+# Verificação do projeto Personal 1.0.3 gerado pelo VoltaireAI.
 # Uso: bash verificar.sh   ->  resultado em verificacao.txt (código de saída 0 = aprovado)
 cd "$(dirname "$0")" || exit 2
 OUT=verificacao.txt
 falhas=0
-echo "Verificação de Personal 1.0.2 · $(date -u '+%Y-%m-%d %H:%M UTC')" > "$OUT"
+echo "Verificação de Personal 1.0.3 · $(date -u '+%Y-%m-%d %H:%M UTC')" > "$OUT"
 echo >> "$OUT"
 passo() { echo "[$1] $2" | tee -a "$OUT"; }
 

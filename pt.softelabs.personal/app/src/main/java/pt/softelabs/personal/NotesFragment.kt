@@ -66,12 +66,6 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
         recycler = view.findViewById(R.id.recycler)
         empty = view.findViewById(R.id.empty)
         btnRecord = view.findViewById(R.id.btnRecord)
-        detailCard = view.findViewById(R.id.detailCard)
-        detailTitle = view.findViewById(R.id.detailTitle)
-        detailText = view.findViewById(R.id.detailText)
-        detailEmpty = view.findViewById(R.id.detailEmpty)
-        btnPlay = view.findViewById(R.id.btnPlay)
-        btnEdit = view.findViewById(R.id.btnEdit)
 
         adapter = NoteAdapter { openNote(it) }
         recycler.layoutManager = LinearLayoutManager(requireContext())

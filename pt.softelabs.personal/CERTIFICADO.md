@@ -1,4 +1,4 @@
-# Certificado do código · Personal 1.0.2
+# Certificado do código · Personal 1.0.3
 
 Gerado pelo VoltaireAI 1.14.1 em 2026-12-21 23:08 UTC.
 
@@ -8,13 +8,14 @@ Gerado pelo VoltaireAI 1.14.1 em 2026-12-21 23:08 UTC.
 | Linguagem | Kotlin |
 | Design | Material You |
 | Modelo | glm-5.3 |
-| Ficheiros do modelo | 17 (39 332 caracteres) |
+| Ficheiros do modelo | 17 (39 004 caracteres) |
 | Internet | sim |
 
 ## Pedidos e versões
 
 - **v1** · 2026-12-21 23:08 UTC: Concluí a app: substituí o AskFragment.kt, que tinha ficado cortado com código de placeholder (getter recyclerView inválido e showScore incompleto), por uma versão completa e funcional com o adapter de resultados, pontuação opcional, modos híbrida/palavras-chave e abertura da nota a partir do result
 - **v2** · 2026-12-21 23:08 UTC: Correção automática do build (1): O erro de compilação do Room devia-se ao campo createdAt do tipo java.util.Date, que não tem conversor. Adicionei um TypeConverter para Date (Long) e registei-o em @TypeConverters na AppDatabase, mantendo todas as funcionalidades.
+- **v3** · 2026-12-21 23:08 UTC: Correção automática do build (2): Os IDs detailCard, detailTitle, detailText, detailEmpty, btnPlay e btnEdit não existem no layout fragment_notes.xml, pelo que as chamadas findViewById correspondentes não compilavam. Removi essas seis linhas; os detalhes da nota passam a ser sempre mostrados no diál
 
 ## Arquitetura
 
@@ -30,7 +31,7 @@ Gerado pelo VoltaireAI 1.14.1 em 2026-12-21 23:08 UTC.
 **Listas (adapters)**
 
 - `java/pt/softelabs/personal/AskFragment.kt` · 101 linhas · ResultDiff, ResultAdapter, Holder, AskFragment
-- `java/pt/softelabs/personal/NotesFragment.kt` · 180 linhas · NoteDiff, NoteAdapter, Holder, NotesFragment
+- `java/pt/softelabs/personal/NotesFragment.kt` · 174 linhas · NoteDiff, NoteAdapter, Holder, NotesFragment
 
 **Dados (Room)**
 
@@ -73,7 +74,7 @@ Ainda não verificado. No servidor de build, corre `bash verificar.sh`: confirma
 
 Somas SHA-256 de todos os ficheiros em `.voltaire/sha256.txt` (confirma com `sha256sum -c .voltaire/sha256.txt`).
 
-Impressão digital do projeto: `c9eb810497c8f53a63f9fd7a753834b04a6a51baaa03e3cb905cf0e7c767e565`
+Impressão digital do projeto: `a603ac35e7391dba312ef4140d4d280ced3537cdb57c79fb1fd757a7ed5abccf`
 
 | Ficheiro do modelo | SHA-256 |
 |---|---|
@@ -82,7 +83,7 @@ Impressão digital do projeto: `c9eb810497c8f53a63f9fd7a753834b04a6a51baaa03e3cb
 | `java/pt/softelabs/personal/MainActivity.kt` | `c5d42aca15dd893a…` |
 | `java/pt/softelabs/personal/Model.kt` | `48ce1eb5b6f90f55…` |
 | `java/pt/softelabs/personal/NoteEditDialog.kt` | `5cf78884277c8a31…` |
-| `java/pt/softelabs/personal/NotesFragment.kt` | `7a662dcb8fea3fc9…` |
+| `java/pt/softelabs/personal/NotesFragment.kt` | `b6c19d17f67149c6…` |
 | `java/pt/softelabs/personal/NotesViewModel.kt` | `86a80dd02df924a4…` |
 | `java/pt/softelabs/personal/Recorder.kt` | `a740fe3b5b9f4f7b…` |
 | `java/pt/softelabs/personal/Semantic.kt` | `5a0428548bbbe4f1…` |
