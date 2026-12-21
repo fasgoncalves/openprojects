@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gastod</string>
+    <string name="total_mes">Total do mês</string>
+    <string name="nova_despesa">Nova despesa</string>
+    <string name="editar_despesa">Editar despesa</string>
+    <string name="descricao">Descrição</string>
+    <string name="valor">Valor (€)</string>
+    <string name="categoria">Categoria</string>
+    <string name="data">Data</string>
+    <string name="guardar">Guardar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="resumo">Resumo</string>
+    <string name="sem_despesas">Sem despesas neste mês</string>
+    <string name="apagado">Despesa apagada</string>
+    <string name="anular">Anular</string>
+    <string name="erro_descricao">Indica uma descrição</string>
+    <string name="erro_valor">Indica um valor maior que zero</string>
+    <string name="mes_anterior">Anterior</string>
+    <string name="mes_seguinte">Seguinte</string>
+    <string name="total">Total</string>
+    <string name="cat_casa">Casa</string>
+    <string name="cat_comida">Comida</string>
+    <string name="cat_transporte">Transporte</string>
+    <string name="cat_saude">Saúde</string>
+    <string name="cat_lazer">Lazer</string>
+    <string name="cat_outros">Outros</string>
+</resources>
