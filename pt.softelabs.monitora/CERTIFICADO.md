@@ -1,6 +1,6 @@
-# Certificado do código · Monitora 1.0.6
+# Certificado do código · Monitora 1.0.7
 
-Gerado pelo VoltaireAI 1.9.7 em 2026-12-21 11:12 UTC.
+Gerado pelo VoltaireAI 1.9.8 em 2026-12-21 11:49 UTC.
 
 | | |
 |---|---|
@@ -8,7 +8,7 @@ Gerado pelo VoltaireAI 1.9.7 em 2026-12-21 11:12 UTC.
 | Linguagem | Kotlin |
 | Design | Material 2 |
 | Modelo | qwen3.8:27b-q4_K_M |
-| Ficheiros do modelo | 23 (96 719 caracteres) |
+| Ficheiros do modelo | 23 (96 801 caracteres) |
 | Internet | sim |
 
 ## Pedidos e versões
@@ -19,6 +19,7 @@ Gerado pelo VoltaireAI 1.9.7 em 2026-12-21 11:12 UTC.
 - **v4** · 2026-12-21 02:58 UTC: Correção automática do build (2): Corrigi o erro de compilação do XML em fragment_detail.xml: a raiz ScrollView não declarava o namespace app, pelo que os atributos app:cardCornerRadius e app:cardElevation falhavam. Adicionei xmlns:app à raiz (mínima alteração, sem tocar em outros ficheiros).
 - **v5** · 2026-12-21 03:14 UTC: Correção automática do build (3): Corrigi o erro de compilação do XML: o atributo app:cardCornerRadius e app:cardElevation usavam o namespace app sem o declarar na raiz do fragment_settings.xml. Adicionei xmlns:app ao ScrollView (mínima alteração, sem tocar em outros ficheiros).
 - **v6** · 2026-12-21 11:12 UTC: Correção automática do build (1): 60 erro(s)
+- **v7** · 2026-12-21 11:49 UTC: Correção automática do build (1): 52 erro(s)
 
 ## Arquitetura
 
@@ -28,7 +29,7 @@ Gerado pelo VoltaireAI 1.9.7 em 2026-12-21 11:12 UTC.
 
 **Fragmentos**
 
-- `java/pt/softelabs/monitora/DashboardFragment.kt` · 165 linhas · DashboardFragment, ServerCardAdapter, VH
+- `java/pt/softelabs/monitora/DashboardFragment.kt` · 167 linhas · DashboardFragment, ServerCardAdapter, VH
 - `java/pt/softelabs/monitora/DetailFragment.kt` · 148 linhas · DetailFragment, DiskAdapter, VH, SvcAdapter
 - `java/pt/softelabs/monitora/ServersFragment.kt` · 183 linhas · ServersFragment, ServerListAdapter, VH
 - `java/pt/softelabs/monitora/SettingsFragment.kt` · 70 linhas · SettingsFragment
@@ -80,11 +81,11 @@ Ainda não verificado. No servidor de build, corre `bash verificar.sh`: confirma
 
 Somas SHA-256 de todos os ficheiros em `.voltaire/sha256.txt` (confirma com `sha256sum -c .voltaire/sha256.txt`).
 
-Impressão digital do projeto: `c6c7e34435f0a3b46e05bece110e0e0c95be366161971460efa99874170b334d`
+Impressão digital do projeto: `4d4787b700d2aeb96071efbf19f9814dff200668955c6e1cb808dcb18dba5d24`
 
 | Ficheiro do modelo | SHA-256 |
 |---|---|
-| `java/pt/softelabs/monitora/DashboardFragment.kt` | `9c7c22ec61a844ed…` |
+| `java/pt/softelabs/monitora/DashboardFragment.kt` | `85e8bf7fb7847d3d…` |
 | `java/pt/softelabs/monitora/DetailFragment.kt` | `5b522e2e0e2cfc37…` |
 | `java/pt/softelabs/monitora/MainActivity.kt` | `036f855f6a365a5c…` |
 | `java/pt/softelabs/monitora/MetricsParser.kt` | `7b8c4f6d1b117644…` |

@@ -7,11 +7,11 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
-import com.google.android.material.card.MaterialCardView
+import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -41,25 +41,27 @@ class DashboardFragment : Fragment() {
             vm.refreshAll()
         }
 
-        vm.metrics.observe(viewLifecycleOwner) { map ->
-            val servers = vm.servers.value
-            val online = map.values.count { it.online }
-            val offline = servers.size - online
-            val failed = map.values.flatMap { it.services }.count { it.state == "failed" }
+        viewLifecycleOwner.lifecycleScope.launch {
+            vm.metrics.collect { map ->
+                val servers = vm.servers.value
+                val online = map.values.count { it.online }
+                val offline = servers.size - online
+                val failed = map.values.flatMap { it.services }.count { it.state == "failed" }
 
-            view.findViewById<TextView>(R.id.dash_total).text = servers.size.toString()
-            view.findViewById<TextView>(R.id.dash_online).text = online.toString()
-            view.findViewById<TextView>(R.id.dash_offline).text = offline.toString()
-            view.findViewById<TextView>(R.id.dash_failed).text = failed.toString()
+                view.findViewById<TextView>(R.id.dash_total).text = servers.size.toString()
+                view.findViewById<TextView>(R.id.dash_online).text = online.toString()
+                view.findViewById<TextView>(R.id.dash_offline).text = offline.toString()
+                view.findViewById<TextView>(R.id.dash_failed).text = failed.toString()
 
-            val ts = vm.lastUpdate.value
-            if (ts > 0) {
-                val fmt = SimpleDateFormat("HH:mm:ss", Locale("pt", "PT"))
-                view.findViewById<TextView>(R.id.dash_last_update).text =
-                    getString(R.string.vp_last_update) + ": " + fmt.format(Date(ts))
+                val ts = vm.lastUpdate.value
+                if (ts > 0) {
+                    val fmt = SimpleDateFormat("HH:mm:ss", Locale("pt", "PT"))
+                    view.findViewById<TextView>(R.id.dash_last_update).text =
+                        getString(R.string.vp_last_update) + ": " + fmt.format(Date(ts))
+                }
+
+                adapter.update(servers, map, vm.limits.value)
             }
-
-            adapter.update(servers, map, vm.limits.value)
         }
     }
 }
