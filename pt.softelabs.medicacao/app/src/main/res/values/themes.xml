@@ -1,0 +1,17 @@
+<resources>
+    <style name="VoltaireTheme" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">?attr/colorPrimary</item>
+        <item name="colorOnPrimary">?attr/colorOnPrimary</item>
+        <item name="colorSecondary">?attr/colorSecondary</item>
+        <item name="colorOnSecondary">?attr/colorOnSecondary</item>
+        <item name="colorTertiary">?attr/colorTertiary</item>
+        <item name="colorOnTertiary">?attr/colorOnTertiary</item>
+        <item name="colorSurface">?attr/colorSurface</item>
+        <item name="colorOnSurface">?attr/colorOnSurface</item>
+        <item name="colorSurfaceContainer">?attr/colorSurfaceContainer</item>
+        <item name="colorError">?attr/colorError</item>
+        <item name="android:windowBackground">?attr/colorSurface</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>
